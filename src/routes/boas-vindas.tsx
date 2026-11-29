@@ -24,45 +24,41 @@ export const Route = createFileRoute("/boas-vindas")({
 
 function BoasVindas() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-lg flex-col px-5 pb-12 pt-8 sm:px-8 sm:pt-14">
-      <Link to="/" className="w-fit text-sm text-muted-foreground underline underline-offset-4">
+    <main className="mx-auto flex min-h-svh w-full max-w-sm flex-col justify-center px-6 py-8 text-center">
+      <Link to="/" className="mx-auto inline-flex min-h-11 w-fit items-center text-sm text-muted-foreground underline underline-offset-4">
         Voltar à capa
       </Link>
 
-      <header className="mt-8 flex items-center gap-4">
+      <header className="mt-3 flex flex-col items-center gap-3">
         <img
           src="/brand/e-valora-logotipo-oficial.jpeg"
           alt=""
           width={64}
           height={64}
-          className="size-16 rounded-2xl border border-border object-cover"
+          className="size-12 rounded-xl border border-border object-cover"
         />
         <div>
-          <p className="text-sm font-medium text-primary">E-VALORA</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">Desafio 1 → 500</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Desafio 1 → 500</h1>
         </div>
       </header>
 
-      <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-        Escolhe um número de 1 a 500 e regista quanto poupaste. O total é atualizado a cada registo.
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        Escolhe um número e regista a tua poupança.
       </p>
 
-      <Button asChild size="lg" className="mt-6 h-12 w-full rounded-2xl text-base">
+      <Button asChild size="lg" className="mt-6 h-12 w-full rounded-full text-sm">
         <Link to="/app">
           Começar o desafio
           <ArrowRight className="ml-2 size-4" aria-hidden="true" />
         </Link>
       </Button>
 
-      <details className="group mt-6 overflow-hidden rounded-3xl border border-border bg-card">
-        <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
+      <details className="group mt-2 overflow-hidden rounded-xl">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+          <span className="shrink-0 text-primary">
             <Play className="size-4" aria-hidden="true" />
           </span>
-          <span className="flex-1">
-            <span className="block font-semibold">Ver guia rápido</span>
-            <span className="block text-sm text-muted-foreground">18 segundos · sem som</span>
-          </span>
+          <span>Ver guia rápido</span>
           <ChevronDown className="size-4 text-muted-foreground group-open:rotate-180" aria-hidden="true" />
         </summary>
         <div className="border-t border-border px-4 pb-4 pt-4">
@@ -82,15 +78,15 @@ function BoasVindas() {
             <li>Confirma o montante e toca em «Guardar poupança».</li>
             <li>Consulta o novo total no topo do desafio.</li>
           </ol>
+          <a
+            href="/media/evalora-apresentacao.mp4"
+            className="mt-5 w-fit text-sm text-muted-foreground underline underline-offset-4"
+          >
+            Ver a apresentação original
+          </a>
         </div>
       </details>
 
-      <a
-        href="/media/evalora-apresentacao.mp4"
-        className="mt-5 w-fit text-sm text-muted-foreground underline underline-offset-4"
-      >
-        Ver a apresentação original
-      </a>
     </main>
   );
 }
