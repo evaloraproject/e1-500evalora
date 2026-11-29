@@ -159,7 +159,7 @@
   backface-visibility: hidden;
 }
 .book-page-turning {
-  animation: book-turn 650ms ease-in forwards;
+  animation: book-turn 320ms ease-in forwards;
 }
 .book-page-corner {
   position: absolute;
