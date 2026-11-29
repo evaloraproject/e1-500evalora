@@ -119,6 +119,10 @@ async function assertImageLoaded(page, alt) {
       await directApp.getByText("6,75", { exact: false }).first().waitFor();
       await directApp.reload({ waitUntil: "domcontentloaded" });
       await directApp.getByText("6,75", { exact: false }).first().waitFor();
+      const savedTile = directApp.getByRole("button", {
+        name: /^1 euros — concluído, 1,50\s*€ poupados$/,
+      });
+      await savedTile.getByText(/^1,50\s*€$/).waitFor({ state: "visible" });
       const gridSearch = directApp.getByRole("textbox", { name: "Procurar número" });
       await gridSearch.fill("500");
       await directApp.getByRole("button", { name: "500 euros — por concluir" }).waitFor();
