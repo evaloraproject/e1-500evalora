@@ -32,13 +32,13 @@ export function BookPage({ src, alt, width, height, next, className = "", childr
       () => {
         void navigate({ to: next });
       },
-      reduceMotion ? 0 : 650,
+      reduceMotion ? 0 : 320,
     );
   };
 
   return (
     <div className={`book-perspective ${className}`}>
-      <div className={turning ? "book-page book-page-turning mx-auto w-48 max-w-full md:w-64" : "book-page mx-auto w-48 max-w-full md:w-64"}>
+      <div className={turning ? "book-page book-page-turning mx-auto w-[min(100%,19rem,52svh)]" : "book-page mx-auto w-[min(100%,19rem,52svh)]"}>
         <img
           src={src}
           alt={alt}

@@ -23,17 +23,17 @@ export const Route = createFileRoute("/")({
 
 function Splash() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 py-10">
+    <main className="mx-auto flex min-h-svh w-full max-w-sm items-center justify-center bg-background px-6 py-8">
       <BookPage
         src="/primeira-pagina.jpeg"
         alt="E-VALORA — Desafio 1 → 500"
         width={1092}
         height={1440}
         next="/boas-vindas"
-        className="w-full max-w-sm text-center"
+        className="w-full text-center"
       >
         <h1 className="sr-only">E-VALORA — Desafio 1 → 500</h1>
-        <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Um passo de cada vez até aos 125.250 €.
         </p>
       </BookPage>
