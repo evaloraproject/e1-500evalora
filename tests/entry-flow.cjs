@@ -94,6 +94,20 @@ async function assertImageLoaded(page, alt) {
       await page.getByRole("button", { name: "CONTINUAR" }).click();
       await page.getByRole("link", { name: "Começar o desafio" }).click();
       await page.waitForURL("**/app");
+      await page.getByRole("heading", { name: "Desafio Poupar" }).waitFor();
+      const progress = page.getByRole("region", { name: "Progresso da poupança" });
+      const total = progress.getByRole("status", { name: "Total poupado" });
+      await total.getByText(/5,25\s*€/).waitFor();
+      const saveAction = progress.getByRole("button", { name: "Registar 1 €" });
+      const actionBox = await saveAction.boundingBox();
+      const viewport = page.viewportSize();
+      assert(actionBox && viewport && actionBox.y + actionBox.height <= viewport.height,
+        "O botão de registo deve estar visível sem deslocar a página");
+      const recommendationsLink = page.getByRole("navigation", { name: "Navegação principal" })
+        .getByRole("link", { name: "Recomendações" });
+      const linkBox = await recommendationsLink.boundingBox();
+      assert(linkBox && linkBox.height >= 44, "O atalho para Recomendações deve ter 44 px de altura");
+      await page.screenshot({ path: `test-results/${name}-poupar.png` });
       await page.getByText("5,25", { exact: false }).first().waitFor();
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.getByText("5,25", { exact: false }).first().waitFor();
@@ -119,6 +133,10 @@ async function assertImageLoaded(page, alt) {
       await directApp.getByText("6,75", { exact: false }).first().waitFor();
       await directApp.reload({ waitUntil: "domcontentloaded" });
       await directApp.getByText("6,75", { exact: false }).first().waitFor();
+      const savedTile = directApp.getByRole("button", {
+        name: /^1 euros — concluído, 1,50\s*€ poupados$/,
+      });
+      await savedTile.getByText(/^1,50\s*€$/).waitFor({ state: "visible" });
       const gridSearch = directApp.getByRole("textbox", { name: "Procurar número" });
       await gridSearch.fill("500");
       await directApp.getByRole("button", { name: "500 euros — por concluir" }).waitFor();
