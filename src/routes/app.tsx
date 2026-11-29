@@ -141,20 +141,19 @@ function Index() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-md px-5 pt-8 md:max-w-3xl md:px-8 lg:max-w-6xl lg:px-10 lg:pt-12 safe-bottom">
       <header className="text-center">
-        <h1 className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">
-          Desafio 1 <span className="text-primary">→</span> 500
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Desafio Poupar</h1>
+        <p className="mt-1 text-sm text-muted-foreground">1 € <span className="text-primary">→</span> 500 €</p>
         <nav
           aria-label="Navegação principal"
-          className="mt-4 flex flex-wrap justify-center gap-4 text-sm"
+          className="mt-3 flex flex-wrap justify-center gap-2 text-sm"
         >
-          <Link to="/" className="text-primary underline underline-offset-4">
+          <Link to="/" className="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-primary hover:border-primary/50">
             Capa
           </Link>
-          <Link to="/boas-vindas" className="text-primary underline underline-offset-4">
+          <Link to="/boas-vindas" className="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-primary hover:border-primary/50">
             Como funciona
           </Link>
-          <Link to="/recomendacoes" className="text-primary underline underline-offset-4">
+          <Link to="/recomendacoes" className="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-primary hover:border-primary/50">
             Recomendações
           </Link>
         </nav>
@@ -163,14 +162,16 @@ function Index() {
       <div className="mt-4 grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-10">
       <div className="lg:sticky lg:top-8">
 
-      <section className="relative mt-4 flex flex-col items-center">
+      <section aria-label="Progresso da poupança" className="relative flex flex-col items-center rounded-3xl border border-border bg-card px-3 py-4 md:px-5">
         <div className="relative flex w-full max-w-[280px] items-center justify-center md:max-w-[300px]">
-          <ProgressRing progress={stats.progress} size={isMobile ? 200 : 260} />
+          <ProgressRing progress={stats.progress} size={isMobile ? 160 : 220} />
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
               Total acumulado
             </span>
-            <span className="mt-1 text-3xl font-bold tabular-nums text-gradient-gold md:text-4xl">
+            <span role="status"
+              aria-label="Total poupado"
+              className="mt-1 text-xl font-bold tabular-nums text-gradient-gold md:text-3xl">
               {hydrated ? formatEur(stats.accumulated) : "—"}
             </span>
             <span className="mt-1 text-sm tabular-nums text-muted-foreground">
@@ -179,7 +180,7 @@ function Index() {
           </div>
         </div>
 
-        <p className="mt-5 text-sm tabular-nums text-foreground">
+        <p className="mt-3 text-sm tabular-nums text-foreground">
           <span className="font-semibold text-primary">{stats.doneCount}</span> / {TOTAL_NUMBERS}{" "}
           concluídos
         </p>
@@ -190,7 +191,7 @@ function Index() {
         {nextNumber !== undefined && (
           <Button
             size="lg"
-            className="mt-5 h-12 w-full max-w-xs rounded-2xl text-base"
+            className="mt-4 h-12 w-full max-w-xs rounded-2xl text-base"
             disabled={!hydrated}
             onClick={() => openNumber(nextNumber)}
           >
