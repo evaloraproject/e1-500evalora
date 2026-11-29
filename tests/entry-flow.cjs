@@ -37,13 +37,21 @@ async function assertImageLoaded(page, alt) {
       await page.getByRole("button", { name: "CONTINUAR" }).waitFor();
       assert.equal(new URL(page.url()).pathname, "/");
       await assertImageLoaded(page, "E-VALORA — Desafio 1 → 500");
+      const coverBox = await page.getByRole("img", { name: "E-VALORA — Desafio 1 → 500" }).boundingBox();
+      const coverAction = await page.getByRole("button", { name: "CONTINUAR" }).boundingBox();
+      assert(coverBox && coverBox.width >= 270, "A capa deve ganhar destaque no ecrã");
       await page.screenshot({ path: `test-results/${name}-cover.png`, fullPage: true });
 
       await page.getByRole("button", { name: "Virar a página", exact: true }).click();
       await page.waitForURL("**/boas-vindas");
       const start = page.getByRole("link", { name: "Começar o desafio" });
       const startBox = await start.boundingBox();
-      assert(startBox && startBox.y + startBox.height < 500, "A entrada deve estar visível antes do vídeo");
+      const viewport = page.viewportSize();
+      assert(startBox && viewport && startBox.y + startBox.height <= viewport.height,
+        "O botão de entrada deve estar visível sem deslocar a página");
+      assert(coverAction && Math.abs(coverAction.width - startBox.width) <= 1,
+        "Os botões das duas páginas devem ter a mesma largura");
+      await page.screenshot({ path: `test-results/${name}-welcome-closed.png`, fullPage: true });
       const video = page.getByLabel("Guia rápido do desafio E-VALORA");
       assert.equal(await video.isVisible(), false, "O guia deve ser opcional");
       await page.getByText("Ver guia rápido", { exact: true }).click();
