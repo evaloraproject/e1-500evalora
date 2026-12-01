@@ -10,7 +10,6 @@ import {
   Phone,
   Search,
   ShoppingBag,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 
@@ -334,9 +333,9 @@ function OfferCard({ offer }: { offer: Offer }) {
 
   if (offer.whatsapp || offer.phone) {
     return (
-      <div className="rounded-3xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-card/80">
+      <div className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-card/80">
         {header}
-        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{offer.description}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{offer.description}</p>
         <div className="mt-4 flex gap-2">
           <Button asChild variant="outline" size="sm" className="flex-1 rounded-full">
             <a href={offer.url} target="_blank" rel="noopener noreferrer">
@@ -366,9 +365,9 @@ function OfferCard({ offer }: { offer: Offer }) {
 
   if (offer.url.startsWith("mailto:")) {
     return (
-      <div className="rounded-3xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-card/80">
+      <div className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-card/80">
         {header}
-        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{offer.description}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{offer.description}</p>
         <div className="mt-4 flex gap-2">
           <Button asChild variant="outline" size="sm" className="w-full rounded-full">
             <a href={offer.url} target="_blank" rel="noopener noreferrer">
@@ -386,11 +385,11 @@ function OfferCard({ offer }: { offer: Offer }) {
       href={offer.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center justify-between rounded-3xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-card/80"
+      className="group flex items-center justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-card/80"
     >
       <div className="min-w-0 flex-1">
         {header}
-        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{offer.description}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{offer.description}</p>
       </div>
       <ExternalLink className="ml-3 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
     </a>
@@ -421,47 +420,33 @@ function Recomendacoes() {
         Voltar ao desafio
       </Link>
 
-      <header className="mt-5 text-center">
+      <header className="mt-6 flex items-center gap-4">
         <img
           src="/brand/logotipo-oficial.jpeg"
           alt="E-VALORA"
           width={1254}
           height={1254}
-          className="mx-auto mb-4 size-20 rounded-2xl object-contain"
+          className="size-16 shrink-0 rounded-2xl object-contain"
         />
-        <h1 className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">
-          Recomendações
-        </h1>
-        <p className="mt-2 text-xl font-bold text-foreground md:text-2xl">
-          Descobre. Compara. <span className="text-gradient-gold">Escolhe.</span>
-        </p>
+        <div>
+          <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">Recomendações</h1>
+          <p className="mt-1 text-base text-muted-foreground">Parceiros para o teu dia a dia</p>
+        </div>
       </header>
 
-      <section className="mt-5 rounded-3xl border border-primary/30 bg-primary/10 p-4 text-sm leading-relaxed text-foreground">
-        <p className="flex items-start gap-2">
-          <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />
-          <span>
-            A app é gratuita. Aqui encontras produtos, parceiros e plataformas que uso e recomendo.
-            Ao usares estes links, podes receber bónus e eu também recebo uma pequena comissão — o
-            que ajuda a manter o desafio sem custos para ti.
-          </span>
+      <section className="mt-6 border-l-2 border-primary/60 pl-4 text-sm leading-relaxed text-muted-foreground">
+        <p>
+          A app é gratuita. Alguns links podem dar-te bónus e gerar uma comissão para a E-VALORA,
+          ajudando a manter o desafio. Consulta as condições de cada plataforma.
         </p>
       </section>
 
-      <section aria-label="Música recomendada" className="mt-6 rounded-3xl border border-border bg-card p-5">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              Música / Vídeo
-            </p>
-            <h2 className="mt-2 text-base font-bold text-foreground">Uma música para acompanhar o desafio</h2>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Descobre este vídeo recomendado pela E-VALORA no YouTube. A reprodução só começa quando escolheres ouvir.
-            </p>
-          </div>
-          <ExternalLink aria-hidden="true" className="size-5 shrink-0 text-primary" />
+      <section aria-label="Música recomendada" className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4">
+        <div>
+          <h2 className="text-base font-medium text-foreground">Música para acompanhar o desafio</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Ouve no YouTube, quando quiseres</p>
         </div>
-        <Button asChild size="sm" className="mt-4 rounded-full">
+        <Button asChild variant="outline" className="min-h-11 rounded-xl">
           <a
             href="https://www.youtube.com/watch?v=uM8oI4hqw8o"
             target="_blank"
@@ -469,7 +454,7 @@ function Recomendacoes() {
             aria-label="Ouvir música recomendada no YouTube (abre numa nova janela)"
           >
             Ouvir no YouTube
-            <ExternalLink className="ml-2 size-3.5" aria-hidden="true" />
+            <ExternalLink className="ml-2 size-4" aria-hidden="true" />
           </a>
         </Button>
       </section>
@@ -485,7 +470,7 @@ function Recomendacoes() {
         />
       </div>
 
-      <section aria-label="Categorias de recomendações" className="mt-6 flex flex-wrap justify-center gap-2">
+      <section aria-label="Categorias de recomendações" className="mt-4 flex flex-wrap gap-2">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -495,7 +480,7 @@ function Recomendacoes() {
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 isActive
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -508,13 +493,13 @@ function Recomendacoes() {
         })}
       </section>
 
-      <section className="mt-4 text-center">
+      <section className="mt-4">
         <p className="text-sm text-muted-foreground">
           {activeTabInfo?.description ?? "Explora as oportunidades disponíveis."}
         </p>
       </section>
 
-      <p className="mt-4 text-xs text-muted-foreground" aria-live="polite">
+      <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
         {activeOffers.length} recomendações nesta seleção
       </p>
       {activeOffers.length === 0 && (
