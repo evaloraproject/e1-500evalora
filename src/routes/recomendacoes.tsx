@@ -94,6 +94,14 @@ const OFFERS: Offer[] = [
 
   // Ganha Mais
   {
+    name: "Manie",
+    domain: "manie.pt",
+    description: "Conhece a Manie através do link de convite da E-VALORA.",
+    url: "https://manie.pt/referral/SDH5GQ5J",
+    tag: "Poupança",
+    category: "ganha-mais",
+  },
+  {
     name: "UpRock",
     domain: "uprock.com",
     description: "Conhece a UpRock através do link de convite da E-VALORA.",
