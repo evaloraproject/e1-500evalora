@@ -191,11 +191,11 @@ const OFFERS: Offer[] = [
     category: "ganha-mais",
   },
   {
-    name: "Manie",
-    domain: "manie.pt",
-    description: "AutoSwitch para contratos de energia e telecom. Ativa com este link e ganha 3 meses de Boost grátis.",
-    url: "https://manie.pt/referral/SDH5GQ5J",
-    tag: "Poupança",
+    name: "WEEX",
+    domain: "weex.com",
+    description: "Plataforma de criptoativos. Link de referido; condições e disponibilidade dependem da região. Os criptoativos envolvem risco.",
+    url: "https://weex.com/register?vipCode=53iso",
+    tag: "Crypto",
     category: "ganha-mais",
   },
   {
