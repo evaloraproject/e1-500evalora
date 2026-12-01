@@ -62,6 +62,8 @@ async function assertImageLoaded(page, alt) {
       await page.getByRole("heading", { name: "Recomendações" }).waitFor();
       const music = page.getByRole("link", { name: /Ouvir música recomendada no YouTube/i });
       await music.waitFor();
+      await page.getByRole("textbox", { name: /Pesquisar recomendações/i }).waitFor();
+      await page.screenshot({ path: `test-results/${name}-recommendations.png`, fullPage: true });
       assert.equal(await music.getAttribute("href"), "https://www.youtube.com/watch?v=uM8oI4hqw8o");
 
       const search = page.getByRole("textbox", { name: /Pesquisar recomendações/i });
