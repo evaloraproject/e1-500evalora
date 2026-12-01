@@ -94,6 +94,14 @@ const OFFERS: Offer[] = [
 
   // Ganha Mais
   {
+    name: "UpRock",
+    domain: "uprock.com",
+    description: "Conhece a UpRock através do link de convite da E-VALORA.",
+    url: "https://link.uprock.com/i/ffa0b8d6",
+    tag: "Convite",
+    category: "ganha-mais",
+  },
+  {
     name: "deshawai.com",
     domain: "deshawai.com",
     description: "Acede à plataforma através deste link de convite.",
