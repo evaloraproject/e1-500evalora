@@ -128,32 +128,41 @@ function AuthPage() {
 
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-md px-5 pt-10 md:max-w-lg md:px-8 safe-bottom">
+    <main className="mx-auto min-h-screen w-full max-w-md px-5 pt-6 md:max-w-lg md:px-8 safe-bottom">
       <Link
         to="/app"
-        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-muted-foreground"
+        className="inline-flex min-h-10 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
       >
-        <ArrowLeft className="size-3.5" /> Voltar
+        <ArrowLeft aria-hidden="true" className="size-4" /> Voltar ao desafio
       </Link>
 
-      <h1 className="mt-6 text-2xl font-bold text-foreground">Conta &amp; Ranking</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        A app funciona sem conta. Cria conta só para guardares o progresso em qualquer dispositivo e
-        entrares no ranking universal.
+      <header className="mt-4 flex items-center gap-3">
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+          <Trophy className="size-6" />
+        </span>
+        <div>
+          <p className="text-xs font-medium text-primary">Desafio 1 → 500</p>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Conta e ranking</h1>
+        </div>
+      </header>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        Não precisas de conta para usar o Desafio. Cria uma conta se quiseres participar no ranking.
       </p>
 
       {loading ? (
         <p className="mt-8 text-sm text-muted-foreground">A carregar…</p>
       ) : user ? (
-        <section className="mt-8 space-y-4 rounded-3xl border border-border bg-card p-5">
+        <section className="mt-5 space-y-4 rounded-2xl border border-border bg-card/60 p-4 sm:p-5">
           <p className="text-sm text-muted-foreground">
             Sessão: <span className="text-foreground">{user.email ?? "conta"}</span>
           </p>
           <div className="space-y-2">
-            <label className="text-xs uppercase tracking-widest text-muted-foreground">
+            <label htmlFor="ranking-profile-nickname" className="text-sm font-medium text-foreground">
               Alcunha no ranking
             </label>
             <Input
+              id="ranking-profile-nickname"
+              autoComplete="nickname"
               value={nickname || profileNick || ""}
               onChange={(e) => setNickname(e.target.value)}
               placeholder="A tua alcunha"
@@ -168,22 +177,23 @@ function AuthPage() {
           </Button>
         </section>
       ) : (
-        <section className="mt-8 space-y-4 rounded-3xl border border-border bg-card p-5">
+        <section className="mt-5 space-y-4 rounded-2xl border border-border bg-card/60 p-4 sm:p-5">
           <div className="grid grid-cols-2 gap-2">
             {(
               [
-                ["signup", "Criar conta"],
-                ["login", "Entrar"],
+                ["signup", "Nova conta"],
+                ["login", "Já tenho conta"],
               ] as const
             ).map(([key, label]) => (
               <button
                 key={key}
                 type="button"
+                aria-pressed={mode === key}
                 onClick={() => setMode(key)}
                 className={
                   mode === key
-                    ? "rounded-full border border-primary bg-primary/15 py-2 text-xs font-semibold text-primary"
-                    : "rounded-full border border-border bg-secondary/50 py-2 text-xs font-semibold text-muted-foreground"
+                    ? "min-h-11 rounded-xl border border-primary/60 bg-primary/15 px-2 text-sm font-semibold text-primary"
+                    : "min-h-11 rounded-xl border border-border bg-secondary/50 px-2 text-sm font-semibold text-muted-foreground"
                 }
               >
                 {label}
@@ -192,36 +202,58 @@ function AuthPage() {
           </div>
 
           {mode === "signup" && (
-            <Input
-              value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
-              placeholder="Alcunha (aparece no ranking)"
-              className="h-12 rounded-2xl"
-            />
+            <div className="space-y-1">
+              <label htmlFor="ranking-nickname" className="text-sm font-medium">Alcunha no ranking</label>
+              <Input
+                id="ranking-nickname"
+                autoComplete="nickname"
+                aria-describedby="ranking-nickname-hint"
+                value={nickname}
+                onChange={(e) => setNickname(e.target.value)}
+                placeholder="Escolhe a tua alcunha"
+                className="h-11 rounded-xl"
+              />
+              <p id="ranking-nickname-hint" className="text-xs text-muted-foreground">
+                Escolhe o nome que queres mostrar no ranking.
+              </p>
+            </div>
           )}
-          <Input
-            type="email"
-            inputMode="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email"
-            className="h-12 rounded-2xl"
-          />
-          <Input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Palavra-passe"
-            className="h-12 rounded-2xl"
-          />
-          <Button className="w-full rounded-full" disabled={busy} onClick={withEmail}>
+          <div className="space-y-1">
+            <label htmlFor="ranking-email" className="text-sm font-medium">Email</label>
+            <Input
+              id="ranking-email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="nome@exemplo.pt"
+              className="h-11 rounded-xl"
+            />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="ranking-password" className="text-sm font-medium">Palavra-passe</label>
+            <Input
+              id="ranking-password"
+              type="password"
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
+              aria-describedby={mode === "signup" ? "ranking-password-hint" : undefined}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="h-11 rounded-xl"
+            />
+            {mode === "signup" && (
+              <p id="ranking-password-hint" className="text-xs text-muted-foreground">Pelo menos 6 caracteres.</p>
+            )}
+          </div>
+          <Button className="min-h-11 w-full rounded-full" disabled={busy} onClick={withEmail}>
             {mode === "signup" ? "Criar conta" : "Entrar"}
           </Button>
         </section>
       )}
 
       <div className="mt-6 pb-10 text-center">
-        <Link to="/ranking" className="text-xs uppercase tracking-[0.25em] text-primary">
+        <Link to="/ranking" className="inline-flex min-h-10 items-center text-sm text-primary underline underline-offset-4">
           Ver ranking
         </Link>
       </div>

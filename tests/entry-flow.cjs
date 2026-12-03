@@ -41,21 +41,27 @@ async function assertImageLoaded(page, alt) {
 
       await page.getByRole("button", { name: "Virar a página", exact: true }).click();
       await page.waitForURL("**/boas-vindas");
-      const start = page.getByRole("link", { name: "Começar o desafio" });
-      const startBox = await start.boundingBox();
-      assert(startBox && startBox.y + startBox.height < 500, "A entrada deve estar visível antes do vídeo");
-      const video = page.getByLabel("Guia rápido do desafio E-VALORA");
-      assert.equal(await video.isVisible(), false, "O guia deve ser opcional");
-      await page.getByText("Ver guia rápido", { exact: true }).click();
+      const start = page.getByRole("button", { name: "Começar o desafio" });
+      await start.waitFor();
+      const video = page.getByLabel("Vídeo de apresentação da E-VALORA");
       await video.waitFor({ state: "visible" });
-      const videoUrl = await video.getAttribute("src");
-      assert.equal(videoUrl, "/media/evalora-guia.mp4");
+      const play = page.getByRole("button", { name: "Reproduzir vídeo de apresentação" });
+      await play.waitFor({ state: "visible" });
+      assert.equal(await video.evaluate((element) => element.paused && !element.autoplay), true);
+      assert.equal(await page.getByText("Ver guia rápido", { exact: true }).count(), 0);
+      const videoUrl = await video.locator('source[type="video/mp4"]').getAttribute("src");
+      assert.equal(videoUrl, "/media/evalora-apresentacao.mp4");
       const videoResponse = await page.request.get(videoUrl, { headers: { Range: "bytes=0-63" } });
       assert.equal(videoResponse.ok(), true);
       assert.match(videoResponse.headers()["content-type"] || "", /video\/mp4/);
+      await play.click();
+      await page.waitForFunction(() => {
+        const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
+        return element && !element.paused && element.currentTime > 0;
+      });
       await page.screenshot({ path: `test-results/${name}-welcome.png`, fullPage: true });
 
-      await page.getByRole("link", { name: "Começar o desafio" }).click();
+      await page.getByRole("button", { name: "Começar o desafio" }).click();
       await page.waitForURL("**/app");
       await page.getByRole("link", { name: "Recomendações", exact: true }).click();
       await page.waitForURL("**/recomendacoes");
@@ -92,7 +98,7 @@ async function assertImageLoaded(page, alt) {
       );
       await page.goto("/", { waitUntil: "domcontentloaded" });
       await page.getByRole("button", { name: "CONTINUAR" }).click();
-      await page.getByRole("link", { name: "Começar o desafio" }).click();
+      await page.getByRole("button", { name: "Começar o desafio" }).click();
       await page.waitForURL("**/app");
       await page.getByText("5,25", { exact: false }).first().waitFor();
       await page.reload({ waitUntil: "domcontentloaded" });

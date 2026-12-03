@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown, Play } from "lucide-react";
+import { BookPage } from "@/components/BookPage";
+import { useRef, useState } from "react";
+import { Play } from "lucide-react";
 
 export const Route = createFileRoute("/boas-vindas")({
   head: () => ({
@@ -23,74 +24,78 @@ export const Route = createFileRoute("/boas-vindas")({
 });
 
 function BoasVindas() {
+  const presentation = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  const [playFailed, setPlayFailed] = useState(false);
+
+  const playPresentation = () => {
+    setPlayFailed(false);
+    const video = presentation.current;
+    if (video) void video.play().catch(() => setPlayFailed(true));
+  };
+
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-lg flex-col px-5 pb-12 pt-8 sm:px-8 sm:pt-14">
+    <BookPage next="/app" className="py-4 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
       <Link to="/" className="w-fit text-sm text-muted-foreground underline underline-offset-4">
         Voltar à capa
       </Link>
 
-      <header className="mt-8 flex items-center gap-4">
+      <header className="mx-auto mt-4 flex w-full max-w-[17.5rem] items-center justify-center gap-3">
         <img
           src="/brand/e-valora-logotipo-oficial.jpeg"
           alt=""
-          width={64}
-          height={64}
-          className="size-16 rounded-2xl border border-border object-cover"
+          width={48}
+          height={48}
+          className="size-12 rounded-xl border border-border object-cover"
         />
         <div>
           <p className="text-sm font-medium text-primary">E-VALORA</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">Desafio 1 → 500</h1>
+          <h1 className="mt-0.5 text-2xl font-bold tracking-tight">Desafio 1 → 500</h1>
         </div>
       </header>
 
-      <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-        Escolhe um número de 1 a 500 e regista quanto poupaste. O total é atualizado a cada registo.
+      <p className="mx-auto mt-3 max-w-[18rem] text-center text-sm leading-relaxed text-muted-foreground">
+        Escolhe um número de 1 a 500 e regista o que poupaste.
       </p>
 
-      <Button asChild size="lg" className="mt-6 h-12 w-full rounded-2xl text-base">
-        <Link to="/app">
-          Começar o desafio
-          <ArrowRight className="ml-2 size-4" aria-hidden="true" />
-        </Link>
-      </Button>
-
-      <details className="group mt-6 overflow-hidden rounded-3xl border border-border bg-card">
-        <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
-            <Play className="size-4" aria-hidden="true" />
-          </span>
-          <span className="flex-1">
-            <span className="block font-semibold">Ver guia rápido</span>
-            <span className="block text-sm text-muted-foreground">18 segundos · sem som</span>
-          </span>
-          <ChevronDown className="size-4 text-muted-foreground group-open:rotate-180" aria-hidden="true" />
-        </summary>
-        <div className="border-t border-border px-4 pb-4 pt-4">
+      <div className="mx-auto my-auto w-[min(100%,17.5rem,32svh,max(7.5rem,calc((100svh_-_21rem)*0.5625)))] py-3">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-black">
           <video
-            controls
+            ref={presentation}
+            onPlay={() => setStarted(true)}
+            controls={started}
             playsInline
             preload="none"
-            width={540}
-            height={960}
-            poster="/media/evalora-guia-poster.jpg"
-            src="/media/evalora-guia.mp4"
-            aria-label="Guia rápido do desafio E-VALORA"
-            className="mx-auto aspect-[9/16] w-full max-w-[270px] rounded-2xl bg-black"
-          />
-          <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">
-            <li>Toca em «Registar» ou escolhe um número na grelha.</li>
-            <li>Confirma o montante e toca em «Guardar poupança».</li>
-            <li>Consulta o novo total no topo do desafio.</li>
-          </ol>
+            width={1080}
+            height={1920}
+            poster="/media/evalora-apresentacao-poster.jpg"
+            aria-label="Vídeo de apresentação da E-VALORA"
+            className="block aspect-[9/16] h-auto w-full"
+          >
+            <source src="/media/evalora-apresentacao.webm" type="video/webm" />
+            <source src="/media/evalora-apresentacao.mp4" type="video/mp4" />
+            <a href="/media/evalora-apresentacao.mp4">Ver a apresentação original</a>
+          </video>
+          {!started && (
+            <button
+              type="button"
+              onClick={playPresentation}
+              aria-label="Reproduzir vídeo de apresentação"
+              className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-black/70 text-white shadow-lg transition-colors hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary"
+            >
+              <Play className="ml-0.5 size-6 fill-current" aria-hidden="true" />
+            </button>
+          )}
         </div>
-      </details>
-
-      <a
-        href="/media/evalora-apresentacao.mp4"
-        className="mt-5 w-fit text-sm text-muted-foreground underline underline-offset-4"
-      >
-        Ver a apresentação original
-      </a>
-    </main>
+        {playFailed && (
+          <a
+            href="/media/evalora-apresentacao.mp4"
+            className="mt-2 block text-center text-sm text-primary underline"
+          >
+            Abrir o vídeo original
+          </a>
+        )}
+      </div>
+    </BookPage>
   );
 }

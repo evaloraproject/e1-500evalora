@@ -1,72 +1,34 @@
-import { useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { BookCorner, useBookTurn } from "./BookNavigation";
 
 type Props = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
   next: "/boas-vindas" | "/app";
   className?: string;
-  children?: ReactNode;
+  children: ReactNode;
 };
 
-export function BookPage({ src, alt, width, height, next, className = "", children }: Props) {
-  const navigate = useNavigate();
-  const [ready, setReady] = useState(false);
-  const [turning, setTurning] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    setReady(true);
-    return () => {
-      if (timer.current !== null) clearTimeout(timer.current);
-    };
-  }, []);
-
-  const turnPage = () => {
-    if (turning) return;
-    setTurning(true);
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = setTimeout(
-      () => {
-        void navigate({ to: next });
-      },
-      reduceMotion ? 0 : 650,
-    );
-  };
+export function BookPage({ next, className = "", children }: Props) {
+  const { turn, disabled } = useBookTurn();
 
   return (
-    <div className={`book-perspective ${className}`}>
-      <div className={turning ? "book-page book-page-turning mx-auto w-48 max-w-full md:w-64" : "book-page mx-auto w-48 max-w-full md:w-64"}>
-        <img
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          className="block w-full rounded-2xl"
-        />
-        <button
-          type="button"
-          onClick={turnPage}
-          disabled={!ready || turning}
-          className="book-page-corner"
-          aria-label="Virar a página"
-          title="Virar a página"
-        />
-      </div>
-      {children}
-      <button
-        type="button"
-        onClick={turnPage}
-        disabled={!ready || turning}
-        className="mt-8 w-full rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    <main className="book-perspective mx-auto flex min-h-svh w-full max-w-[25rem] bg-background px-3 py-3 sm:py-5">
+      <article
+        data-book-sheet
+        className="book-page flex min-h-[calc(100svh-1.5rem)] w-full flex-col overflow-hidden rounded-[1.25rem] border border-border/70 bg-card/25 sm:min-h-[calc(100svh-2.5rem)]"
       >
-        {next === "/app" ? "COMEÇAR O DESAFIO" : "CONTINUAR"}
-        <span aria-hidden="true" className="ml-2">
-          →
-        </span>
-      </button>
-    </div>
+        <div className={`flex flex-1 flex-col px-4 ${className}`}>{children}</div>
+        <footer className="mt-4 px-5 pb-11">
+          <button
+            type="button"
+            onClick={() => turn(next)}
+            disabled={disabled}
+            className="mx-auto block min-h-11 w-full max-w-[16rem] rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {next === "/app" ? "Começar o desafio" : "CONTINUAR"}
+          </button>
+        </footer>
+        <BookCorner to={next} />
+      </article>
+    </main>
   );
 }

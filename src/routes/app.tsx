@@ -9,10 +9,9 @@ import {
   YAxis,
 } from "recharts";
 import { toast } from "sonner";
-import { Download, RotateCcw, Search, Trash2, Upload } from "lucide-react";
+import { ChevronDown, Download, RotateCcw, Search, Trash2, Upload } from "lucide-react";
 
 import { NumberGrid } from "@/components/NumberGrid";
-import { ProgressRing } from "@/components/ProgressRing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -23,7 +22,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { GOAL, TOTAL_NUMBERS, formatEur, useChallenge } from "@/lib/challenge";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +54,6 @@ const GRID_PAGE_SIZE = 50;
 function Index() {
   const { state, hydrated, stats, series, complete, uncomplete, undo, reset, importState } =
     useChallenge();
-  const isMobile = useIsMobile();
 
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
@@ -135,7 +132,8 @@ function Index() {
     }
   };
 
-  const selectedDone = selected !== null && Boolean(state.entries[selected]);
+  const selectedEntry = selected === null ? undefined : state.entries[selected];
+  const selectedDone = Boolean(selectedEntry);
 
 
   return (
@@ -160,44 +158,55 @@ function Index() {
         </nav>
       </header>
 
-      <div className="mt-4 grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-10">
+      <div className="mt-4 grid gap-4 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-start lg:gap-10">
       <div className="lg:sticky lg:top-8">
 
-      <section className="relative mt-4 flex flex-col items-center">
-        <div className="relative flex w-full max-w-[280px] items-center justify-center md:max-w-[300px]">
-          <ProgressRing progress={stats.progress} size={isMobile ? 200 : 260} />
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
-              Total acumulado
-            </span>
-            <span className="mt-1 text-3xl font-bold tabular-nums text-gradient-gold md:text-4xl">
+      <section aria-label="Resumo da poupança" className="rounded-2xl border border-border bg-card/60 p-3 sm:p-4">
+        <div className="flex items-end justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-muted-foreground">Total acumulado</p>
+            <p className="mt-0.5 text-2xl font-bold leading-tight tabular-nums text-gradient-gold">
               {hydrated ? formatEur(stats.accumulated) : "—"}
-            </span>
-            <span className="mt-1 text-sm tabular-nums text-muted-foreground">
-              {stats.progress.toFixed(1)}% de {formatEur(GOAL)}
-            </span>
+            </p>
           </div>
+          <p className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+            <span className="block font-semibold text-primary">{stats.progress.toFixed(1)}%</span>
+            da meta
+          </p>
         </div>
 
-        <p className="mt-5 text-sm tabular-nums text-foreground">
-          <span className="font-semibold text-primary">{stats.doneCount}</span> / {TOTAL_NUMBERS}{" "}
-          concluídos
-        </p>
-        <p className="mt-1 text-sm tabular-nums text-muted-foreground">
-          Faltam {formatEur(stats.remaining)}
-        </p>
+        <div
+          role="progressbar"
+          aria-label="Progresso da poupança"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.min(100, Math.max(0, stats.progress))}
+          aria-valuetext={`${stats.progress.toFixed(1)}% de ${formatEur(GOAL)}`}
+          className="mt-2 h-1.5 overflow-hidden rounded-full bg-primary/15"
+        >
+          <div
+            className="h-full rounded-full bg-primary"
+            style={{ width: `${Math.min(100, Math.max(0, stats.progress))}%` }}
+          />
+        </div>
+
+        <div className="mt-2 flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] tabular-nums text-muted-foreground">
+          <span>
+            <span className="font-semibold text-primary">{stats.doneCount}</span> / {TOTAL_NUMBERS} concluídos
+          </span>
+          <span>Faltam {formatEur(stats.remaining)}</span>
+        </div>
 
         {nextNumber !== undefined && (
           <Button
             size="lg"
-            className="mt-5 h-12 w-full max-w-xs rounded-2xl text-base"
+            className="mt-2.5 h-11 w-full rounded-xl text-sm"
             disabled={!hydrated}
             onClick={() => openNumber(nextNumber)}
           >
             {hydrated ? `Registar ${formatEur(nextNumber)}` : "A carregar progresso…"}
           </Button>
         )}
-
       </section>
 
 
@@ -215,7 +224,7 @@ function Index() {
 
       <section aria-labelledby="numbers-heading">
         <h2 id="numbers-heading" className="text-xl font-semibold">Números do desafio</h2>
-        <div className="relative mt-3">
+        <div className="relative mt-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             inputMode="numeric"
@@ -226,11 +235,11 @@ function Index() {
             }}
             aria-label="Procurar número"
             placeholder="Procurar número"
-            className="h-12 rounded-2xl pl-10"
+            className="h-11 rounded-xl pl-10"
           />
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="mt-2 grid grid-cols-3 gap-2">
           {(
             [
               ["all", "Todos"],
@@ -258,7 +267,7 @@ function Index() {
           ))}
         </div>
 
-        <div className="mt-4">
+        <div className="mt-3">
           <NumberGrid
             numbers={numbers.slice(0, visibleCount)}
             entries={state.entries}
@@ -287,11 +296,12 @@ function Index() {
         <Stat label="Falta" value={formatEur(stats.remaining)} />
       </section>
 
-      <section className="mt-5 rounded-3xl border border-border bg-card p-4">
-        <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
-          Evolução
-        </p>
-        <div className="mt-3 h-40 w-full">
+      <details data-savings-evolution className="group mt-5 rounded-2xl border border-border bg-card/60 lg:ml-auto lg:w-72">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-2xl px-3 text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+          <span>Evolução da poupança</span>
+          <ChevronDown className="size-4 group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="mx-3 mb-3 mt-1 h-24">
           {series.length > 1 ? (
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={series} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
@@ -329,7 +339,7 @@ function Index() {
             </div>
           )}
         </div>
-      </section>
+      </details>
 
       <section className="mt-8 grid grid-cols-2 gap-2 pb-4 sm:grid-cols-4">
         <Button variant="secondary" className="rounded-2xl" onClick={undo} disabled={!state.order.length}>
@@ -372,8 +382,8 @@ function Index() {
                 {selectedDone ? `Número ${selected} concluído` : "Registar poupança"}
               </DialogTitle>
               <DialogDescription>
-                {selectedDone && selected !== null
-                  ? `Poupaste ${formatEur(state.entries[selected].actual)} neste número.`
+                {selectedEntry
+                  ? `Poupaste ${formatEur(selectedEntry.actual)} neste número.`
                   : `Número do desafio: ${selectedInput || selected} de ${TOTAL_NUMBERS}.`}
               </DialogDescription>
             </DialogHeader>

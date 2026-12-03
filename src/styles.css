@@ -149,7 +149,7 @@
   padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
 }
 
-/* Entry pages: turn from the right corner without changing saved progress. */
+/* Book navigation: keep the original sheet frame on the first two pages. */
 .book-perspective {
   perspective: 1200px;
 }
@@ -158,8 +158,16 @@
   transform-origin: left center;
   backface-visibility: hidden;
 }
-.book-page-turning {
-  animation: book-turn 650ms ease-in forwards;
+.book-navigation-running .book-page,
+.book-navigation-running > .book-navigation-sheet:not(:has(.book-page)) {
+  animation: book-turn var(--book-turn-duration) cubic-bezier(.42, 0, .35, 1) forwards;
+}
+.book-navigation-entering .book-page,
+.book-navigation-entering > .book-navigation-sheet:not(:has(.book-page)) {
+  animation: book-unturn 620ms cubic-bezier(.2, .65, .35, 1) both;
+}
+.book-navigation-sheet:not(:has(.book-page)) {
+  transform-origin: left var(--book-hinge, 50%);
 }
 .book-page-corner {
   position: absolute;
@@ -172,18 +180,44 @@
   border-radius: 0 0 1rem 0;
   background: linear-gradient(135deg, transparent 49%, var(--primary) 50%);
 }
+.book-page-corner-pinned {
+  position: fixed;
+  z-index: 20;
+  right: max(.75rem, env(safe-area-inset-right));
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+}
 .book-page-corner:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 4px;
 }
 @keyframes book-turn {
+  from {
+    transform: perspective(1200px) rotateY(0deg);
+    opacity: 1;
+  }
+  68% {
+    opacity: .9;
+  }
   to {
-    transform: rotateY(-100deg);
-    opacity: 0;
+    transform: perspective(1200px) rotateY(-32deg);
+    opacity: .3;
+  }
+}
+@keyframes book-unturn {
+  from {
+    transform: perspective(1200px) rotateY(-18deg);
+    opacity: .65;
+  }
+  to {
+    transform: perspective(1200px) rotateY(0deg);
+    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .book-page-turning {
+  .book-navigation-running .book-page,
+  .book-navigation-running > .book-navigation-sheet:not(:has(.book-page)),
+  .book-navigation-entering .book-page,
+  .book-navigation-entering > .book-navigation-sheet:not(:has(.book-page)) {
     animation: none;
   }
 }
