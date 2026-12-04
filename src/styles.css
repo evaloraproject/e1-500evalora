@@ -186,6 +186,32 @@
   right: max(.75rem, env(safe-area-inset-right));
   bottom: max(.75rem, env(safe-area-inset-bottom));
 }
+.book-recommendations-shortcut {
+  position: fixed;
+  z-index: 20;
+  left: max(.75rem, env(safe-area-inset-left));
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--primary) 55%, var(--border));
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: 0 4px 16px #0007;
+  cursor: pointer;
+}
+.book-recommendations-shortcut:hover {
+  border-color: var(--primary);
+}
+.book-recommendations-shortcut:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+[data-book-route]:not([data-book-route="/"]):not([data-book-route="/boas-vindas"]):has(> .book-recommendations-shortcut) .book-navigation-sheet main {
+  padding-bottom: max(4.5rem, calc(3.75rem + env(safe-area-inset-bottom)));
+}
 .book-page-corner:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 4px;

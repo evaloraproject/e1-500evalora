@@ -1,4 +1,5 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { Gift } from "lucide-react";
 import {
   createContext,
   useContext,
@@ -20,6 +21,7 @@ const cornerTargets = {
 } as const;
 
 export type BookRoute = keyof typeof cornerTargets;
+export const RECOMMENDATIONS_RESET_EVENT = "evalora:recommendations-reset";
 const TURN_MS = 840;
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isBookRoute = (path: string): path is BookRoute => Object.hasOwn(cornerTargets, path);
@@ -146,6 +148,25 @@ export function BookNavigation({ children }: { children: ReactNode }) {
         >
           {children}
         </div>
+        {isBookRoute(path) && (
+          <button
+            type="button"
+            className="book-recommendations-shortcut"
+            aria-label="Recomendações"
+            title="Recomendações"
+            disabled={!ready || outgoingPath === path}
+            onClick={() => {
+              if (path === "/recomendacoes") {
+                window.dispatchEvent(new Event(RECOMMENDATIONS_RESET_EVENT));
+                window.scrollTo({ top: 0, behavior: "instant" });
+              } else {
+                turn("/recomendacoes");
+              }
+            }}
+          >
+            <Gift aria-hidden="true" size={22} />
+          </button>
+        )}
         {pinned && <BookCorner to={cornerTargets[path]} pinned />}
       </div>
     </TurnContext.Provider>

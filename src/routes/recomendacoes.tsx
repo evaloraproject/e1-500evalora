@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { RECOMMENDATIONS_RESET_EVENT } from "@/components/BookNavigation";
 import {
   ArrowLeft,
   ExternalLink,
@@ -525,6 +526,15 @@ function NewsPanel() {
 function Recomendacoes() {
   const [activeTab, setActiveTab] = useState<RecommendationTab>("ganha-mais");
   const [search, setSearch] = useState("");
+  useEffect(() => {
+    const reset = () => {
+      setActiveTab("ganha-mais");
+      setSearch("");
+    };
+    window.addEventListener(RECOMMENDATIONS_RESET_EVENT, reset);
+    return () => window.removeEventListener(RECOMMENDATIONS_RESET_EVENT, reset);
+  }, []);
+
   const searchTerm = normalizeSearch(search.trim());
   const activeOffers = OFFERS.filter(
     ({ category, name, description, tag }) =>

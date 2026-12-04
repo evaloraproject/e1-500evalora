@@ -54,11 +54,11 @@ const corner = (page) => page.getByRole("button", { name: "Virar a página", exa
       await page.goto("/");
       await step(corner(page), "/", "/boas-vindas");
       await step(page.getByRole("button", { name: "Começar o desafio", exact: true }), "/boas-vindas", "/app");
-      await page.getByRole("link", { name: "Recomendações", exact: true }).waitFor();
+      await page.getByRole("button", { name: "Recomendações", exact: true }).waitFor();
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await step(corner(page), "/app", "/recomendacoes");
       await step(corner(page), "/recomendacoes", "/app");
-      await step(page.getByRole("link", { name: "Recomendações", exact: true }), "/app", "/recomendacoes");
+      await step(page.getByRole("button", { name: "Recomendações", exact: true }), "/app", "/recomendacoes");
       await page.goBack();
       await page.waitForURL(url => url.pathname === "/app");
       if (reducedMotion !== "reduce") {
