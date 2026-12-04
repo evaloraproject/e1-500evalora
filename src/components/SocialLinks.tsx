@@ -53,6 +53,18 @@ const NETWORKS: Network[] = [
     ),
   },
   {
+    name: "YouTube",
+    slug: "youtube",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
+        <path
+          fillRule="evenodd"
+          d="M1 9a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V9Zm9-1v8l6-4-6-4Z"
+        />
+      </svg>
+    ),
+  },
+  {
     name: "Signal",
     slug: "signal",
     icon: (

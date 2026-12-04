@@ -8,6 +8,7 @@ const socials = [
   ["X", "x", "https://x.com/EvaloraProject"],
   ["TikTok", "tiktok", "https://www.tiktok.com/@evaloraproject"],
   ["Threads", "threads", "https://www.threads.net/@evaloraproject"],
+  ["YouTube", "youtube", "https://www.youtube.com/@EvaloraProject"],
   ["Signal", "signal", "https://signal.me/#eu/0H-aI9E5R91q8-Z5YGLR1-q6sYdhxdX0SNXMWjdrg005UF2kti1FiIb1PeDZp46s"],
 ];
 
@@ -48,7 +49,14 @@ const socials = [
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       assert.equal(await p.getByRole("button",{name:"Virar a página",exact:true}).count(),1);
       const nav = p.getByRole("region",{name:"Redes sociais da E-VALORA"});
-      assert.equal(await nav.getByRole("link").count(), socials.length);
+      for (const tab of names) {
+        const button = p.getByRole("button", {name:tab,exact:true});
+        await button.click();
+        assert.equal(await button.getAttribute("aria-pressed"), "true");
+        await nav.getByRole("link", {name:"YouTube",exact:true}).waitFor();
+        assert.equal(await nav.getByRole("link").count(), socials.length);
+        assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      }
       for (const [name,slug,url] of socials) {
         const link = nav.getByRole("link",{name,exact:true});
         assert.equal(await link.getAttribute("href"),"/social/"+slug);
@@ -61,7 +69,7 @@ const socials = [
       }
       await p.getByRole("button", {name:"Vendas",exact:true}).click();
       await p.getByRole("link", {name:"Ver curso na Hotmart",exact:true}).waitFor();
-      console.log("PASS", size, "aba Novidades, logótipo original, rato e teclado, Robô/Live inativos e 6 redes preservadas");
+      console.log("PASS", size, "aba Novidades, logótipo original, rato e teclado, Robô/Live inativos e seis redes preservadas e YouTube nas quatro abas");
       await ctx.close();
     }
   } finally { await b.close(); }

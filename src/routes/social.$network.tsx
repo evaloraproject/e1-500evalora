@@ -7,6 +7,7 @@ const SOCIAL_URLS: Record<string, string> = {
   x: "https://x.com/EvaloraProject",
   tiktok: "https://www.tiktok.com/@evaloraproject",
   threads: "https://www.threads.net/@evaloraproject",
+  youtube: "https://www.youtube.com/@EvaloraProject",
   signal: "https://signal.me/#eu/0H-aI9E5R91q8-Z5YGLR1-q6sYdhxdX0SNXMWjdrg005UF2kti1FiIb1PeDZp46s",
 };
 
