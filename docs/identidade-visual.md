@@ -11,7 +11,7 @@
 | Story, Reel ou capa vertical | 1080 × 1920, 9:16 |
 | Post quadrado | 1080 × 1080, 1:1 |
 | Capa horizontal | 1920 × 1080, 16:9 |
-| MiniBoss isolado | PNG de corpo inteiro. Conserva o fundo do master oficial; usa transparência apenas quando o formato da peça o exigir. |
+| MiniBoss isolado | PNG de corpo inteiro, sempre com fundo transparente. Retira o fundo do master oficial sem alterar a mascote e enquadra-a no fundo já existente da peça, ajustando a escala e a posição à composição. |
 
 Preto e carvão como base, branco quente no texto e dourado do logótipo como acento. Usa tipografia sem serifa de alta legibilidade e texto em português de Portugal. Se houver mensagem promocional, usa uma ideia e um próximo passo por peça. Separa a mascote e o logótipo dos textos para permitir cortes em formatos diferentes.
 
