@@ -676,7 +676,7 @@ function Recomendacoes() {
         <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
           Segue a E-VALORA
         </p>
-        <SocialLinks className="mx-auto mt-4 grid max-w-48 grid-cols-3 justify-items-center sm:flex sm:max-w-none" />
+        <SocialLinks className="mx-auto mt-4 max-w-56 sm:max-w-none" />
       </section>
 
       <section className="mt-8 text-center">
