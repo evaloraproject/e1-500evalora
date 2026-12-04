@@ -152,9 +152,6 @@ function Index() {
           <Link to="/boas-vindas" className="text-primary underline underline-offset-4">
             Como funciona
           </Link>
-          <Link to="/recomendacoes" className="text-primary underline underline-offset-4">
-            Recomendações
-          </Link>
         </nav>
       </header>
 
