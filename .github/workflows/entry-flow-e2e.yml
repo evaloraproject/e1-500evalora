@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - agent1/restore-entry-flow-issue-10
+      - fix/mission-308-entry-flow-paths
       - deploy/evalora-pages-preview
     paths:
       - ".github/workflows/entry-flow-e2e.yml"
@@ -11,6 +12,8 @@ on:
       - "src/components/BookPage.tsx"
       - "src/styles.css"
       - "src/assets/*.asset.json"
+      - "public/media/**"
+      - "public/manifest.webmanifest"
       - "tests/entry-flow.cjs"
       - "package.json"
       - "bun.lock"
@@ -22,6 +25,8 @@ on:
       - "src/components/BookPage.tsx"
       - "src/styles.css"
       - "src/assets/*.asset.json"
+      - "public/media/**"
+      - "public/manifest.webmanifest"
       - "tests/entry-flow.cjs"
       - "package.json"
       - "bun.lock"
