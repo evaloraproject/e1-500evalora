@@ -23,7 +23,7 @@ const socials = [
       await p.goto(root + "/recomendacoes");
       await p.locator("button.book-page-corner:not([disabled])").waitFor();
       const names = await p.getByRole("region", {name:"Categorias de recomendações"}).getByRole("button").allTextContents();
-      assert.deepEqual(names, ["Ganha Mais","Parcerias","Vendas","Novidades"]);
+      assert.deepEqual(names, ["Ganha Mais","Parcerias","Curso","Novidades"]);
       await p.getByRole("button", {name:"Novidades",exact:true}).click();
       const region = p.getByRole("region",{name:"Novidades",exact:true});
       const logo = region.getByRole("img", {name:"Logótipo oficial da E-VALORA",exact:true});
@@ -67,7 +67,7 @@ const socials = [
           await popup.close();
         }
       }
-      await p.getByRole("button", {name:"Vendas",exact:true}).click();
+      await p.getByRole("button", {name:"Curso",exact:true}).click();
       await p.getByRole("link", {name:"Ver curso na Hotmart",exact:true}).waitFor();
       console.log("PASS", size, "aba Novidades, logótipo original, rato e teclado, Robô/Live inativos e seis redes preservadas e YouTube nas quatro abas");
       await ctx.close();
