@@ -335,7 +335,7 @@ const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; des
   },
   {
     id: "vendas",
-    label: "Vendas",
+    label: "Curso",
     icon: ShoppingBag,
     description: "Explora os cursos recomendados pela E-VALORA.",
   },
