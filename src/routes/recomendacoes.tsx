@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { RECOMMENDATIONS_RESET_EVENT } from "@/components/BookNavigation";
 import {
   ArrowLeft,
+  BookOpen,
+  Newspaper,
   ExternalLink,
   Gift,
   Handshake,
@@ -48,7 +50,7 @@ function logoUrl(domain: string) {
 }
 
 type Category = "vendas" | "parcerias" | "ganha-mais";
-type RecommendationTab = Category | "novidades";
+type RecommendationTab = Category | "novidades" | "noticias";
 
 type Offer = {
   name: string;
@@ -354,6 +356,12 @@ const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; des
     icon: Sparkles,
     description: "O que está em preparação.",
   },
+  {
+    id: "noticias",
+    label: "Notícias",
+    icon: Newspaper,
+    description: "Blogue CryptoCanadas",
+  },
 ];
 
 function OfferCard({ offer }: { offer: Offer }) {
@@ -532,6 +540,34 @@ function NewsPanel() {
   );
 }
 
+function BlogPanel() {
+  return (
+    <section aria-labelledby="blog-tab-title" className="mx-auto mt-4 w-full max-w-xl">
+      <h2 id="blog-tab-title" className="mb-2.5 text-base font-bold text-foreground">Notícias</h2>
+      <article className="rounded-2xl border border-primary/25 bg-card p-4">
+        <div className="flex items-start gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+            <BookOpen aria-hidden="true" className="size-5" />
+          </span>
+          <div className="min-w-0">
+            <span className="text-[11px] font-medium text-muted-foreground">Blogue externo · Em inglês</span>
+            <h3 className="text-sm font-bold text-foreground">CryptoCanadas</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Um percurso pessoal pelo Bitcoin e pelas criptomoedas.</p>
+            <a
+              href="https://crypto-moeda.blogspot.com/p/my-journey-into-cryptocurrencies.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg text-xs font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Ler o blogue <ExternalLink aria-hidden="true" className="size-3.5" />
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+  );
+}
+
 function Recomendacoes() {
   const [activeTab, setActiveTab] = useState<RecommendationTab>("ganha-mais");
   const [search, setSearch] = useState("");
@@ -607,7 +643,7 @@ function Recomendacoes() {
         </p>
       </section>
 
-      <section aria-label="Categorias de recomendações" className="mt-3 grid grid-cols-4 gap-1 sm:flex sm:justify-center sm:gap-2">
+      <section aria-label="Categorias de recomendações" className="mt-3 grid grid-cols-5 gap-1 sm:flex sm:justify-center sm:gap-2">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -622,7 +658,7 @@ function Recomendacoes() {
                   setActiveTab(tab.id);
                 }
               }}
-              className={`inline-flex min-h-11 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-transparent px-1 text-[11px] font-semibold transition-colors sm:flex-row sm:gap-1.5 sm:px-4 sm:text-xs ${
+              className={`inline-flex min-h-11 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-transparent px-0.5 text-[10px] font-semibold transition-colors sm:flex-row sm:gap-1.5 sm:px-4 sm:text-xs ${
                 isActive
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -637,6 +673,8 @@ function Recomendacoes() {
 
       {activeTab === "novidades" ? (
         <NewsPanel />
+      ) : activeTab === "noticias" ? (
+        <BlogPanel />
       ) : (
         <>
           <div className="relative mt-2.5">

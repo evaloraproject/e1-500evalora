@@ -96,6 +96,20 @@ async function assertImageLoaded(page, alt) {
       assert.match(rel || "", /noopener/);
       assert.match(rel || "", /noreferrer/);
 
+      await page.getByRole("button", { name: "Novidades", exact: true }).click();
+      await page.getByText("Robô", { exact: true }).waitFor();
+      await page.getByText("Live", { exact: true }).waitFor();
+      assert.equal(await page.getByRole("link", { name: "Ler o blogue" }).count(), 0);
+
+      await page.getByRole("button", { name: "Notícias", exact: true }).click();
+      const blog = page.getByRole("link", { name: "Ler o blogue" });
+      await blog.waitFor({ state: "visible" });
+      await page.getByRole("heading", { name: "CryptoCanadas" }).waitFor();
+      assert.equal(await blog.getAttribute("href"), "https://crypto-moeda.blogspot.com/p/my-journey-into-cryptocurrencies.html");
+      assert.equal(await blog.getAttribute("target"), "_blank");
+      assert.match(await blog.getAttribute("rel"), /noreferrer/);
+      assert.equal(await page.getByText("Robô", { exact: true }).count(), 0);
+
       // Seed existing progress in this isolated test context only.
       await page.evaluate(
         ({ key, saved }) => localStorage.setItem(key, JSON.stringify(saved)),
