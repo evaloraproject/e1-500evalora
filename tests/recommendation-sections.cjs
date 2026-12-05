@@ -28,7 +28,7 @@ const sizes = [[390,844,"telemovel"],[320,568,"compacto"],[1280,800,"desktop"]];
       await heading("Recomendações").waitFor();
       await p.locator("button.book-page-corner:not([disabled])").waitFor();
       const commonLinks = {};
-      for (const category of ["Ganha Mais","Parcerias","Vendas"]) {
+      for (const category of ["Ganha Mais","Parcerias","Curso"]) {
         await btn(category).click();
         assert.equal(await btn(category).getAttribute("aria-pressed"), "true");
         commonLinks[category] = await p.locator("main a[href]").evaluateAll(as => as.map(a => a.getAttribute("href")).filter(a => !a.startsWith("/")).sort());
@@ -51,8 +51,8 @@ const sizes = [[390,844,"telemovel"],[320,568,"compacto"],[1280,800,"desktop"]];
       assert.equal(await heading("Montepio").count(),0);
       await heading("FPC Automatismos").waitFor();
 
-      await btn("Vendas").click();
-      await heading("Vendas").waitFor();
+      await btn("Curso").click();
+      await heading("Curso").waitFor();
       await heading("Cripto Sem Atalhos").waitFor();
       assert.equal(await search.inputValue(),"");
       assert.equal(await link("Ver curso na Hotmart").getAttribute("href"),sale);
@@ -66,7 +66,7 @@ const sizes = [[390,844,"telemovel"],[320,568,"compacto"],[1280,800,"desktop"]];
       await p.locator('a[href^="https://manie.pt/referral/"]').waitFor();
       await btn("Virar a página").click();
       await p.waitForURL("**/app");
-      console.log("PASS",name,"Parcerias, Vendas, 3 imagens, contactos, link do curso, pesquisa e retorno");
+      console.log("PASS",name,"Parcerias, Curso, 3 imagens, contactos, link do curso, pesquisa e retorno");
       await p.close();
     }
   } finally { await b.close(); }
