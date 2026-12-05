@@ -101,6 +101,24 @@ const OFFERS: Offer[] = [
 
   // Ganha Mais
   {
+    name: "Bybit",
+    domain: "bybit.eu",
+    logo: "/recomendacoes-media/logos/bybit.webp",
+    description: "Trade crypto. Até $100 de bónus ao registares-te e fazeres trade.",
+    url: "https://partner.bybit.eu/b/aff_59342_162579",
+    tag: "Crypto",
+    category: "ganha-mais",
+  },
+  {
+    name: "Kraken",
+    domain: "kraken.com",
+    logo: "https://assets-cms.kraken.com/images/51n36hrp/facade/9158ef90c38687a470f552c9a2275ec5318765be-540x160.png?fit=min&w=1536",
+    description: "Ligação de convite para abrir conta. Bónus não confirmado para Portugal.",
+    url: "https://invite.kraken.com/JDNW/5qluitj2",
+    tag: "Convite",
+    category: "ganha-mais",
+  },
+  {
     name: "Manie",
     domain: "manie.pt",
     logo: "/recomendacoes-media/logos/manie.webp",
@@ -161,15 +179,6 @@ const OFFERS: Offer[] = [
     description: "Gráficos, alertas e ferramentas de análise de mercados. Consulta os planos através deste link.",
     url: "https://br.tradingview.com/pricing/?share_your_love=pacifiedUser16507",
     tag: "Trading",
-    category: "ganha-mais",
-  },
-  {
-    name: "Bybit",
-    domain: "bybit.eu",
-    logo: "/recomendacoes-media/logos/bybit.webp",
-    description: "Trade crypto. Até $100 de bónus ao registares-te e fazeres trade.",
-    url: "https://partner.bybit.eu/b/aff_59342_162579",
-    tag: "Crypto",
     category: "ganha-mais",
   },
   {
@@ -325,7 +334,7 @@ const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; des
     id: "ganha-mais",
     label: "Ganha Mais",
     icon: TrendingUp,
-    description: "Links de convite onde podes receber bónus sem gastar.",
+    description: "Plataformas e ligações de convite. As condições variam por serviço e país.",
   },
   {
     id: "parcerias",
@@ -360,7 +369,7 @@ function OfferCard({ offer }: { offer: Offer }) {
         <img
           src={logoSrc}
           alt={`Logotipo ${offer.name}`}
-          className="size-8 shrink-0 rounded-lg bg-white/90 p-0.5"
+          className="size-8 shrink-0 rounded-lg bg-white/90 object-contain p-0.5"
           width={32}
           height={32}
           loading="lazy"
