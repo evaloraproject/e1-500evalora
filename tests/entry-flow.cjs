@@ -86,6 +86,11 @@ async function assertImageLoaded(page, alt) {
       await page.getByRole("button", { name: "Ganha Mais" }).click();
       const bybit = page.locator('a[href="https://partner.bybit.eu/b/aff_59342_162579"]');
       await bybit.waitFor({ state: "visible" });
+      const kraken = page.locator('a[href="https://invite.kraken.com/JDNW/5qluitj2"]');
+      await kraken.waitFor({ state: "visible" });
+      assert.equal(await bybit.evaluate((element) => element.previousElementSibling), null);
+      assert.equal(await bybit.evaluate((element) => element.nextElementSibling?.getAttribute("href")), "https://invite.kraken.com/JDNW/5qluitj2");
+      assert.equal(await kraken.getAttribute("target"), "_blank");
       assert.equal(await bybit.getAttribute("target"), "_blank");
       const rel = await bybit.getAttribute("rel");
       assert.match(rel || "", /noopener/);
