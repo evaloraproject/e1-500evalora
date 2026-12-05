@@ -80,7 +80,7 @@ async function assertImageLoaded(page, alt) {
       await page.getByText("FPC Automatismos", { exact: true }).waitFor();
       await assertImageLoaded(page, "Logotipo FPC Automatismos");
 
-      await page.getByRole("button", { name: "Vendas" }).click();
+      await page.getByRole("button", { name: "Curso" }).click();
       await page.getByText("Cripto Sem Atalhos", { exact: true }).waitFor();
 
       await page.getByRole("button", { name: "Ganha Mais" }).click();
