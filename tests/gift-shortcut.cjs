@@ -37,7 +37,7 @@ const paths = ["/", "/boas-vindas", "/app", "/ranking", "/auth", "/recomendacoes
           await p.screenshot({ path: output + "/pagina-" + i + ".png", animations: "disabled" });
         }
         if (path === "/recomendacoes") {
-          const tab = p.getByRole("button", { name: "Vendas", exact: true });
+          const tab = p.getByRole("button", { name: "Curso", exact: true });
           await tab.click();
           assert.equal(await tab.getAttribute("aria-pressed"), "true");
           await p.evaluate(() => window.scrollTo(0, 220));
