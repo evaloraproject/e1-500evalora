@@ -1,5 +1,5 @@
 import { memo } from "react";
-import type { Entry } from "@/lib/challenge";
+import { formatEur, type Entry } from "@/lib/challenge";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -19,23 +19,34 @@ function GridImpl({ numbers, entries, justDone, onSelect }: Props) {
   return (
     <div className="grid grid-cols-5 gap-2 sm:grid-cols-8 md:grid-cols-10 xl:grid-cols-12">
       {numbers.map((n) => {
-        const done = Boolean(entries[n]);
+        const entry = entries[n];
+        const done = Boolean(entry);
+        const savedAmount = entry ? formatEur(entry.actual) : null;
         return (
           <button
             key={n}
             type="button"
             onClick={() => onSelect(n)}
             aria-pressed={done}
-            aria-label={`${n} euros — ${done ? "concluído" : "por concluir"}`}
+            aria-label={
+              savedAmount === null
+                ? `${n} euros — por concluir`
+                : `${n} euros — concluído, ${savedAmount} poupados`
+            }
             className={cn(
-              "aspect-square rounded-xl border text-sm font-semibold tabular-nums transition-all duration-200 active:scale-95",
+              "flex aspect-square min-w-0 flex-col items-center justify-center rounded-xl border text-sm font-semibold tabular-nums transition-all duration-200 active:scale-95",
               done
                 ? "border-primary/40 bg-primary/15 text-primary shadow-[0_0_18px_-8px_var(--primary)]"
                 : "border-border bg-secondary/60 text-muted-foreground hover:border-primary/40 hover:text-foreground",
               justDone === n && "animate-[pop_0.45s_cubic-bezier(0.34,1.56,0.64,1)]",
             )}
           >
-            {n}
+            <span>{n}</span>
+            {savedAmount !== null && (
+              <span className="max-w-full break-words px-0.5 text-[10px] leading-tight">
+                {savedAmount}
+              </span>
+            )}
           </button>
         );
       })}
