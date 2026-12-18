@@ -69,8 +69,10 @@ async function assertImageLoaded(page, alt) {
       const recommendationLogos = page.locator('img[alt^="Logotipo "]');
       await recommendationLogos.first().waitFor({ state: "visible" });
       for (const alt of await recommendationLogos.evaluateAll((images) => images.map((image) => image.alt))) {
+        await page.locator(`img[alt=${JSON.stringify(alt)}]`).scrollIntoViewIfNeeded();
         await assertImageLoaded(page, alt);
       }
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: `test-results/${name}-recommendations-viewport-top.png` });
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await page.screenshot({ path: `test-results/${name}-recommendations-viewport-bottom.png` });
