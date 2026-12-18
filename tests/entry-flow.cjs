@@ -57,8 +57,8 @@ async function assertImageLoaded(page, alt) {
       await play.click();
       await page.waitForFunction(() => {
         const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
-        return element && !element.paused && element.currentTime > 0;
-      });
+        return element && element.ended && element.duration > 0 && element.currentTime >= element.duration;
+      }, null, { timeout: 180000 });
       await page.screenshot({ path: `test-results/${name}-welcome.png`, fullPage: true });
 
       await page.getByRole("button", { name: "Começar o desafio" }).click();
@@ -66,6 +66,14 @@ async function assertImageLoaded(page, alt) {
       await page.getByRole("button", { name: "Recomendações", exact: true }).click();
       await page.waitForURL("**/recomendacoes");
       await page.getByRole("heading", { name: "Recomendações" }).waitFor();
+      const recommendationLogos = page.locator('img[alt^="Logotipo "]');
+      await recommendationLogos.first().waitFor({ state: "visible" });
+      for (const alt of await recommendationLogos.evaluateAll((images) => images.map((image) => image.alt))) {
+        await assertImageLoaded(page, alt);
+      }
+      await page.screenshot({ path: `test-results/${name}-recommendations-viewport-top.png` });
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.screenshot({ path: `test-results/${name}-recommendations-viewport-bottom.png` });
       await page.screenshot({ path: `test-results/${name}-recommendations.png`, fullPage: true });
       const music = page.getByRole("link", { name: /Ouvir música recomendada no YouTube/i });
       await music.waitFor();
