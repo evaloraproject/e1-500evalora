@@ -59,6 +59,10 @@ async function assertImageLoaded(page, alt) {
         const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
         return element && !element.paused && element.currentTime > 0;
       });
+      await page.waitForFunction(() => {
+        const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
+        return element && element.ended && element.duration > 0 && element.currentTime >= element.duration;
+      }, null, { timeout: 180000 });
       await page.screenshot({ path: `test-results/${name}-welcome.png`, fullPage: true });
 
       await page.getByRole("button", { name: "Começar o desafio" }).click();
@@ -69,6 +73,7 @@ async function assertImageLoaded(page, alt) {
       const music = page.getByRole("link", { name: /Ouvir música recomendada no YouTube/i });
       await music.waitFor();
       assert.equal(await music.getAttribute("href"), "https://www.youtube.com/watch?v=uM8oI4hqw8o");
+      await page.screenshot({ path: `test-results/${name}-recommendations.png`, fullPage: true });
 
       const search = page.getByRole("textbox", { name: /Pesquisar recomendações/i });
       await search.fill("WeTradeX");
