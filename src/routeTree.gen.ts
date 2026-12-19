@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BoasVindasRouteImport } from './routes/boas-vindas'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
+import { Route as SinaisRouteImport } from './routes/sinais'
 import { Route as SocialNetworkRouteImport } from './routes/social.$network'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const RecomendacoesRoute = RecomendacoesRouteImport.update({
   path: '/recomendacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SinaisRoute = SinaisRouteImport.update({
+  id: '/sinais',
+  path: '/sinais',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SocialNetworkRoute = SocialNetworkRouteImport.update({
   id: '/social/$network',
   path: '/social/$network',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/boas-vindas': typeof BoasVindasRoute
   '/ranking': typeof RankingRoute
   '/recomendacoes': typeof RecomendacoesRoute
+  '/sinais': typeof SinaisRoute
   '/social/$network': typeof SocialNetworkRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/boas-vindas': typeof BoasVindasRoute
   '/ranking': typeof RankingRoute
   '/recomendacoes': typeof RecomendacoesRoute
+  '/sinais': typeof SinaisRoute
   '/social/$network': typeof SocialNetworkRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/boas-vindas': typeof BoasVindasRoute
   '/ranking': typeof RankingRoute
   '/recomendacoes': typeof RecomendacoesRoute
+  '/sinais': typeof SinaisRoute
   '/social/$network': typeof SocialNetworkRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/boas-vindas'
     | '/ranking'
     | '/recomendacoes'
+    | '/sinais'
     | '/social/$network'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/boas-vindas'
     | '/ranking'
     | '/recomendacoes'
+    | '/sinais'
     | '/social/$network'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/boas-vindas'
     | '/ranking'
     | '/recomendacoes'
+    | '/sinais'
     | '/social/$network'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   BoasVindasRoute: typeof BoasVindasRoute
   RankingRoute: typeof RankingRoute
   RecomendacoesRoute: typeof RecomendacoesRoute
+  SinaisRoute: typeof SinaisRoute
   SocialNetworkRoute: typeof SocialNetworkRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecomendacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sinais': {
+      id: '/sinais'
+      path: '/sinais'
+      fullPath: '/sinais'
+      preLoaderRoute: typeof SinaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/social/$network': {
       id: '/social/$network'
       path: '/social/$network'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   BoasVindasRoute: BoasVindasRoute,
   RankingRoute: RankingRoute,
   RecomendacoesRoute: RecomendacoesRoute,
+  SinaisRoute: SinaisRoute,
   SocialNetworkRoute: SocialNetworkRoute,
 }
 export const routeTree = rootRouteImport

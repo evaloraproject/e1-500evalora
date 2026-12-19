@@ -26,13 +26,13 @@ import { SocialLinks } from "@/components/SocialLinks";
 export const Route = createFileRoute("/recomendacoes")({
   head: () => ({
     meta: [
-      { title: "Recomendações — DESAFIO 1 → 500" },
+      { title: "Evalora Zero" },
       {
         name: "description",
         content:
           "Descobre as apps, parcerias e produtos recomendados para te ajudar a completar o desafio 1 → 500 sem gastar dinheiro do teu bolso.",
       },
-      { property: "og:title", content: "Recomendações — DESAFIO 1 → 500" },
+      { property: "og:title", content: "Evalora Zero" },
       {
         property: "og:description",
         content:
@@ -343,7 +343,7 @@ const OFFERS: Offer[] = [
 const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; description: string }[] = [
   {
     id: "ganha-mais",
-    label: "Ganha Mais",
+    label: "Zero",
     icon: TrendingUp,
     description: "Plataformas e ligações de convite. As condições variam por serviço e país.",
   },
@@ -651,7 +651,7 @@ function Recomendacoes() {
         />
         <div>
           <h1 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
-            Recomendações
+            Evalora Zero
           </h1>
           <p className="mt-0.5 text-sm text-muted-foreground">
             Descobre. Compara. <span className="text-gradient-gold">Escolhe.</span>
@@ -765,6 +765,15 @@ function Recomendacoes() {
           Segue a E-VALORA
         </p>
         <SocialLinks className="mx-auto mt-4 max-w-56 sm:max-w-none" />
+        <p className="mt-4 text-sm text-muted-foreground">
+          Contacto:{" "}
+          <a
+            href="mailto:evalora.project@gmail.com"
+            className="underline-offset-4 hover:text-foreground hover:underline"
+          >
+            evalora.project@gmail.com
+          </a>
+        </p>
       </section>
 
       <section className="mt-8 text-center">
