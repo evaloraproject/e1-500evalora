@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { to: "/app", label: "Desafio", icon: PiggyBank },
   { to: "/recomendacoes", label: "Ganha Mais", icon: Gift },
-  { to: "/sinais", label: "Sinais", icon: LineChart },
+  { to: "/sinais", label: "Phoenix", icon: LineChart },
   { to: "/ranking", label: "Ranking", icon: Trophy },
   { to: "/auth", label: "Conta", icon: UserRound },
 ] as const;

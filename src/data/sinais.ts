@@ -1,5 +1,5 @@
 /**
- * Dados da secção «Análises e sinais».
+ * Dados da secção «Evalora Phoenix» (análises e sinais).
  *
  * Para já são dados locais/estáticos, estruturados para mais tarde
  * migrarem para uma tabela Supabase `sinais` com os mesmos campos.

@@ -12,13 +12,13 @@ import {
 export const Route = createFileRoute("/sinais")({
   head: () => ({
     meta: [
-      { title: "Análises e sinais — DESAFIO 1 → 500" },
+      { title: "Evalora Phoenix — DESAFIO 1 → 500" },
       {
         name: "description",
         content:
           "Análises de ações, ETFs e criptomoedas organizadas pela E-VALORA. Conteúdo informativo e educativo; não é aconselhamento financeiro.",
       },
-      { property: "og:title", content: "Análises e sinais — E-VALORA" },
+      { property: "og:title", content: "Evalora Phoenix — E-VALORA" },
       {
         property: "og:description",
         content:
@@ -110,7 +110,7 @@ function SinaisPage() {
         <div>
           <p className="text-xs font-medium text-primary">E-VALORA</p>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Análises e sinais
+            Evalora Phoenix
           </h1>
           <p className="mt-1 text-xs text-muted-foreground">Área privada</p>
         </div>
