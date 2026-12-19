@@ -581,10 +581,26 @@ function Recomendacoes() {
   }, []);
 
   const searchTerm = normalizeSearch(search.trim());
-  const activeOffers = OFFERS.filter(
+  const filteredOffers = OFFERS.filter(
     ({ category, name, description, tag }) =>
       category === activeTab && normalizeSearch(`${name} ${description} ${tag}`).includes(searchTerm),
   );
+  const TAG_PRIORITY: Record<string, number> = {
+    "Poupança": 0,
+    Banco: 1,
+    Pagamentos: 2,
+    Convite: 3,
+    Outros: 4,
+    Invest: 5,
+    Trading: 6,
+    Crypto: 7,
+  };
+  const activeOffers =
+    activeTab === "ganha-mais"
+      ? [...filteredOffers].sort(
+          (a, b) => (TAG_PRIORITY[a.tag] ?? 4) - (TAG_PRIORITY[b.tag] ?? 4),
+        )
+      : filteredOffers;
   const activeTabInfo = TABS.find((tab) => tab.id === activeTab) ?? TABS[0];
   const isOffers = activeTab === "ganha-mais";
   const count = activeOffers.length;
@@ -643,8 +659,8 @@ function Recomendacoes() {
         </p>
       </section>
 
-      <section aria-label="Categorias de recomendações" className="mt-3 grid grid-cols-5 gap-1 sm:flex sm:justify-center sm:gap-2">
-        {TABS.map((tab) => {
+      <section aria-label="Categorias de recomendações" className="mt-3 grid grid-cols-3 gap-1 sm:flex sm:justify-center sm:gap-2">
+        {TABS.filter((tab) => tab.id !== "novidades" && tab.id !== "noticias").map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
@@ -699,6 +715,12 @@ function Recomendacoes() {
                 <p className="text-xs text-muted-foreground">
                   {activeTabInfo?.description ?? "Explora as oportunidades disponíveis."}
                 </p>
+                {isOffers && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Começamos pelas opções de poupança e banco; cripto e investimento ficam no
+                    fim e envolvem risco — lê sempre as condições antes de abrir conta.
+                  </p>
+                )}
               </div>
               <p className="text-xs text-muted-foreground" aria-live="polite">
                 {countLabel}

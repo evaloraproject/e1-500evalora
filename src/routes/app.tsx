@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { ChevronDown, Download, RotateCcw, Search, Trash2, Upload } from "lucide-react";
 
 import { NumberGrid } from "@/components/NumberGrid";
+import { RetentionCard } from "@/components/RetentionCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -50,6 +51,8 @@ type Filter = "all" | "done" | "todo";
 
 const ALL = Array.from({ length: TOTAL_NUMBERS }, (_, i) => i + 1);
 const GRID_PAGE_SIZE = 50;
+// Marcos alcançáveis para mostrar progresso no início, em vez de 0,0% da meta total.
+const MILESTONES = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, GOAL];
 
 function Index() {
   const { state, hydrated, stats, series, complete, uncomplete, undo, reset, importState } =
@@ -63,6 +66,7 @@ function Index() {
   const [actual, setActual] = useState("");
   const [formError, setFormError] = useState("");
   const [justDone, setJustDone] = useState<number | null>(null);
+  const [celebration, setCelebration] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -77,6 +81,9 @@ function Index() {
   }, [filter, query, state.entries]);
 
   const nextNumber = ALL.find((n) => !state.entries[n]);
+  const nextMilestone = MILESTONES.find((m) => stats.accumulated < m);
+  const milestoneMissing =
+    nextMilestone === undefined ? 0 : Math.max(0, nextMilestone - stats.accumulated);
 
   const openNumber = (n: number) => {
     if (!hydrated) return;
@@ -105,10 +112,20 @@ function Index() {
       setFormError("Introduz um montante com até duas casas decimais.");
       return;
     }
+    const isFirstMark = stats.doneCount === 0;
     complete(target, value);
     setJustDone(target);
     window.setTimeout(() => setJustDone(null), 600);
-    toast.success(`${target} marcado`, { description: `+ ${formatEur(value)}` });
+    if (isFirstMark) {
+      setCelebration(
+        `Parabéns! 🎉 Marcaste o teu primeiro número (${target}) e já tens ${formatEur(value)} poupados. O desafio começou!`,
+      );
+      toast.success("Primeiro número marcado! 🎉", {
+        description: `+ ${formatEur(value)} — bem-vindo ao Desafio 1 → 500.`,
+      });
+    } else {
+      toast.success(`${target} marcado`, { description: `+ ${formatEur(value)}` });
+    }
     setSelected(null);
   };
 
@@ -194,6 +211,19 @@ function Index() {
           <span>Faltam {formatEur(stats.remaining)}</span>
         </div>
 
+        {hydrated && nextMilestone !== undefined && stats.accumulated < GOAL && (
+          <p className="mt-2 rounded-xl bg-primary/10 px-3 py-2 text-center text-xs leading-relaxed text-foreground">
+            {stats.doneCount === 0 ? (
+              <>Começa hoje com <strong className="text-primary">1 €</strong> — o primeiro número é o mais importante.</>
+            ) : (
+              <>
+                Faltam <strong className="text-primary">{formatEur(milestoneMissing)}</strong> para
+                chegares aos <strong className="text-primary">{formatEur(nextMilestone)}</strong> 🎯
+              </>
+            )}
+          </p>
+        )}
+
         {nextNumber !== undefined && (
           <Button
             size="lg"
@@ -206,6 +236,24 @@ function Index() {
         )}
       </section>
 
+
+      {celebration && (
+        <section
+          role="status"
+          className="mt-4 animate-[rise_0.5s_ease-out_both] rounded-2xl border border-primary/40 bg-primary/10 p-4 text-center"
+        >
+          <p className="text-sm font-semibold leading-relaxed text-foreground">{celebration}</p>
+          <button
+            type="button"
+            onClick={() => setCelebration(null)}
+            className="mt-2 text-xs font-semibold text-primary underline underline-offset-4"
+          >
+            Continuar
+          </button>
+        </section>
+      )}
+
+      {hydrated && stats.doneCount >= 1 && <RetentionCard />}
 
       {stats.finished && (
         <section className="mt-6 animate-[rise_0.5s_ease-out_both] rounded-3xl border border-primary/40 bg-primary/10 p-5 text-center">
@@ -338,7 +386,14 @@ function Index() {
         </div>
       </details>
 
-      <section className="mt-8 grid grid-cols-2 gap-2 pb-4 sm:grid-cols-4">
+      <p className="mt-8 text-center text-xs leading-relaxed text-muted-foreground">
+        O progresso fica guardado neste dispositivo. Exporta uma cópia de segurança ou{" "}
+        <Link to="/auth" className="font-semibold text-primary underline underline-offset-4">
+          cria uma conta gratuita
+        </Link>{" "}
+        para o guardares na nuvem.
+      </p>
+      <section className="mt-3 grid grid-cols-2 gap-2 pb-4 sm:grid-cols-4">
         <Button variant="secondary" className="rounded-2xl" onClick={undo} disabled={!state.order.length}>
           <RotateCcw className="size-4" /> Desfazer
         </Button>

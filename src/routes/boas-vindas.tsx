@@ -58,7 +58,37 @@ function BoasVindas() {
         Escolhe um número de 1 a 500 e regista o que poupaste.
       </p>
 
-      <div className="mx-auto my-auto w-[min(100%,17.5rem,32svh,max(7.5rem,calc((100svh_-_21rem)*0.5625)))] py-3">
+      <ol className="mx-auto mt-4 grid w-full max-w-[19rem] gap-2 text-left">
+        {[
+          ["1", "Escolhe um número", "Qualquer número de 1 a 500, pela ordem que quiseres."],
+          ["2", "Guarda esse valor", "Num mealheiro, numa conta ou onde preferires — o dinheiro fica contigo."],
+          ["3", "Marca na app", "Regista o número e vê o total crescer até aos 125 250 €."],
+        ].map(([step, title, text]) => (
+          <li
+            key={step}
+            className="flex items-start gap-3 rounded-2xl border border-border bg-card/60 px-3 py-2.5"
+          >
+            <span
+              aria-hidden="true"
+              className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+            >
+              {step}
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-foreground">{title}</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                {text}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="mx-auto mt-3 max-w-[19rem] text-center text-xs leading-relaxed text-muted-foreground">
+        O ritmo é livre: um número por dia, por semana ou quando conseguires. Não há ordem
+        obrigatória nem penalização por saltar dias.
+      </p>
+
+      <div className="mx-auto my-auto w-[min(100%,13rem,26svh,max(7.5rem,calc((100svh_-_30rem)*0.5625)))] py-3">
         <div className="relative overflow-hidden rounded-2xl border border-border bg-black">
           <video
             ref={presentation}
