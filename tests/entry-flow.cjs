@@ -123,6 +123,11 @@ async function assertRecommendationLogosLoaded(page) {
       // Ganha Mais ordenado por risco: Bybit/Kraken (trading) já não são os primeiros.
       assert.equal(await kraken.getAttribute("target"), "_blank");
       assert.equal(await bybit.getAttribute("target"), "_blank");
+      assert.equal(
+        await bybit.evaluate((element, other) => Boolean(element.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING), kraken),
+        true,
+        "Bybit deve aparecer antes de Kraken.",
+      );
       const rel = await bybit.getAttribute("rel");
       assert.match(rel || "", /noopener/);
       assert.match(rel || "", /noreferrer/);
