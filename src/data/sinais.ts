@@ -77,7 +77,7 @@ export const QUADROS_SINAIS: QuadroSinais[] = [
           "5.ª entrada 25% · 50.500$–49.500$",
           "Total: 100% da alocação planeada para Bitcoin",
         ],
-        dataAnalise: "19/12/2026",
+        dataAnalise: "04/12/2026",
       },
     ],
     links: [
