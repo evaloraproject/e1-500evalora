@@ -84,7 +84,7 @@ async function assertRecommendationLogosLoaded(page) {
       await page.waitForFunction(() => {
         const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
         return element && element.ended && element.duration > 0 && element.currentTime >= element.duration;
-      }, { timeout: 180000 });
+      }, undefined, { timeout: 180000 });
       await page.screenshot({ path: `test-results/${name}-welcome.png`, fullPage: true });
 
       await page.getByRole("button", { name: "Começar o desafio" }).click();
@@ -124,7 +124,10 @@ async function assertRecommendationLogosLoaded(page) {
       assert.equal(await kraken.getAttribute("target"), "_blank");
       assert.equal(await bybit.getAttribute("target"), "_blank");
       assert.equal(
-        await bybit.evaluate((element, other) => Boolean(element.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING), kraken),
+        await bybit.evaluate((element) => {
+          const other = document.querySelector('a[href="https://invite.kraken.com/JDNW/5qluitj2"]');
+          return Boolean(other && (element.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING));
+        }),
         true,
         "Bybit deve aparecer antes de Kraken.",
       );
