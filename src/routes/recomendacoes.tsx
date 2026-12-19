@@ -765,6 +765,15 @@ function Recomendacoes() {
           Segue a E-VALORA
         </p>
         <SocialLinks className="mx-auto mt-4 max-w-56 sm:max-w-none" />
+        <p className="mt-4 text-sm text-muted-foreground">
+          Contacto:{" "}
+          <a
+            href="mailto:evalora.project@gmail.com"
+            className="underline-offset-4 hover:text-foreground hover:underline"
+          >
+            evalora.project@gmail.com
+          </a>
+        </p>
       </section>
 
       <section className="mt-8 text-center">
