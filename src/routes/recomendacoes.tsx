@@ -343,7 +343,7 @@ const OFFERS: Offer[] = [
 const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; description: string }[] = [
   {
     id: "ganha-mais",
-    label: "Ganha Mais",
+    label: "Zero",
     icon: TrendingUp,
     description: "Plataformas e ligações de convite. As condições variam por serviço e país.",
   },
