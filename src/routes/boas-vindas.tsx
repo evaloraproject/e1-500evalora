@@ -98,13 +98,12 @@ function BoasVindas() {
             preload="none"
             width={1080}
             height={1920}
-            poster="/media/evalora-apresentacao-poster.jpg"
+            poster="/media/image.jpeg"
             aria-label="Vídeo de apresentação da E-VALORA"
             className="block aspect-[9/16] h-auto w-full"
           >
-            <source src="/media/evalora-apresentacao.webm" type="video/webm" />
-            <source src="/media/evalora-apresentacao.mp4" type="video/mp4" />
-            <a href="/media/evalora-apresentacao.mp4">Ver a apresentação original</a>
+            <source src="/media/evalora-como-funciona-v5.mp4" type="video/mp4" />
+            <a href="/media/evalora-como-funciona-v5.mp4">Ver a apresentação original</a>
           </video>
           {!started && (
             <button
@@ -119,7 +118,7 @@ function BoasVindas() {
         </div>
         {playFailed && (
           <a
-            href="/media/evalora-apresentacao.mp4"
+            href="/media/evalora-como-funciona-v5.mp4"
             className="mt-2 block text-center text-sm text-primary underline"
           >
             Abrir o vídeo original

@@ -50,7 +50,7 @@ async function assertImageLoaded(page, alt) {
       assert.equal(await video.evaluate((element) => element.paused && !element.autoplay), true);
       assert.equal(await page.getByText("Ver guia rápido", { exact: true }).count(), 0);
       const videoUrl = await video.locator('source[type="video/mp4"]').getAttribute("src");
-      assert.equal(videoUrl, "/media/evalora-apresentacao.mp4");
+      assert.equal(videoUrl, "/media/evalora-como-funciona-v5.mp4");
       const videoResponse = await page.request.get(videoUrl, { headers: { Range: "bytes=0-63" } });
       assert.equal(videoResponse.ok(), true);
       assert.match(videoResponse.headers()["content-type"] || "", /video\/mp4/);
