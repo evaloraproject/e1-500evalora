@@ -576,26 +576,6 @@ function BlogPanel() {
           </span>
           <div className="min-w-0">
             <span className="text-[11px] font-medium text-muted-foreground">Blogue externo · Em inglês</span>
-            <h3 className="text-sm font-bold text-foreground">CryptoCanadas</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Um percurso pessoal pelo Bitcoin e pelas criptomoedas.</p>
-            <a
-              href="https://crypto-moeda.blogspot.com/p/my-journey-into-cryptocurrencies.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg text-xs font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              Ler o blogue <ExternalLink aria-hidden="true" className="size-3.5" />
-            </a>
-          </div>
-        </div>
-      </article>
-      <article className="mt-3 rounded-2xl border border-primary/25 bg-card p-4">
-        <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
-            <BookOpen aria-hidden="true" className="size-5" />
-          </span>
-          <div className="min-w-0">
-            <span className="text-[11px] font-medium text-muted-foreground">Blogue externo · Em inglês</span>
             <h3 className="text-sm font-bold text-foreground">A minha jornada nas criptomoedas</h3>
             <p className="mt-1 text-xs text-muted-foreground">Como comecei no mundo das criptomoedas e porque acredito nelas — Bitcoin, Ethereum e mais, explicado de forma simples.</p>
             <a
