@@ -705,7 +705,7 @@ function Recomendacoes() {
       </section>
 
       <section aria-label="Categorias de recomendações" className="mt-3 flex flex-wrap justify-center gap-1 sm:gap-2">
-        {TABS.filter((tab) => tab.id !== "novidades" && tab.id !== "noticias").map((tab) => {
+        {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           if (tab.to) {
@@ -713,7 +713,7 @@ function Recomendacoes() {
               <Link
                 key={tab.id}
                 to={tab.to}
-                className="inline-flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-border bg-card px-0.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex-none sm:flex-row sm:gap-1.5 sm:px-4 sm:text-xs"
+                className="inline-flex min-h-11 flex-[1_1_22%] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-border bg-card px-0.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex-[1_1_30%] sm:flex-row lg:flex-none sm:gap-1.5 sm:px-4 sm:text-xs"
               >
                 <Icon aria-hidden="true" className="size-3.5 shrink-0" />
                 {tab.label}
@@ -731,7 +731,7 @@ function Recomendacoes() {
                   setActiveTab(tab.id);
                 }
               }}
-              className={`inline-flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-transparent px-0.5 text-[10px] font-semibold transition-colors sm:flex-none sm:flex-row sm:gap-1.5 sm:px-4 sm:text-xs ${
+              className={`inline-flex min-h-11 flex-[1_1_22%] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-transparent px-0.5 text-[10px] font-semibold transition-colors sm:flex-[1_1_30%] sm:flex-row lg:flex-none sm:gap-1.5 sm:px-4 sm:text-xs ${
                 isActive
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
