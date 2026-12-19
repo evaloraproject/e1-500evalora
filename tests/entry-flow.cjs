@@ -23,6 +23,28 @@ async function assertImageLoaded(page, alt) {
   });
 }
 
+async function assertRecommendationLogosLoaded(page) {
+  const logos = page.locator('img[alt^="Logotipo "]');
+  const expectedCount = await logos.count();
+  assert.ok(expectedCount > 0, "Não foram encontrados logótipos nas recomendações.");
+  for (let index = 0; index < expectedCount; index += 1) {
+    const logo = logos.nth(index);
+    await logo.scrollIntoViewIfNeeded();
+    await logo.waitFor({ state: "visible" });
+    await logo.evaluate(async (element) => {
+      try {
+        await element.decode();
+      } catch {
+        throw new Error(`Logótipo não carregado: ${element.currentSrc || element.src}`);
+      }
+      if (element.naturalWidth <= 0 || element.naturalHeight <= 0) {
+        throw new Error(`Logótipo sem dimensões válidas: ${element.currentSrc || element.src}`);
+      }
+    });
+  }
+  assert.equal(await logos.count(), expectedCount, "Um ou mais logótipos foram substituídos por fallback.");
+}
+
 (async () => {
   await fs.mkdir("test-results", { recursive: true });
   for (const [name, engine, options] of [
@@ -59,6 +81,10 @@ async function assertImageLoaded(page, alt) {
         const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
         return element && !element.paused && element.currentTime > 0;
       });
+      await page.waitForFunction(() => {
+        const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
+        return element && element.ended && element.duration > 0 && element.currentTime >= element.duration;
+      }, { timeout: 180000 });
       await page.screenshot({ path: `test-results/${name}-welcome.png`, fullPage: true });
 
       await page.getByRole("button", { name: "Começar o desafio" }).click();
@@ -69,6 +95,12 @@ async function assertImageLoaded(page, alt) {
       const music = page.getByRole("link", { name: /Ouvir música recomendada no YouTube/i });
       await music.waitFor();
       assert.equal(await music.getAttribute("href"), "https://www.youtube.com/watch?v=uM8oI4hqw8o");
+      await assertRecommendationLogosLoaded(page);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: `test-results/${name}-recommendations-top.png` });
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.screenshot({ path: `test-results/${name}-recommendations-bottom.png` });
+      await page.screenshot({ path: `test-results/${name}-recommendations.png`, fullPage: true });
 
       const search = page.getByRole("textbox", { name: /Pesquisar recomendações/i });
       await search.fill("WeTradeX");
