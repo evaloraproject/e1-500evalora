@@ -9,9 +9,11 @@ import {
   Gift,
   Handshake,
   Link2,
+  LineChart,
   Mail,
   MessageCircle,
   Phone,
+  Rocket,
   ScanLine,
   Search,
   ShoppingBag,
@@ -50,7 +52,7 @@ function logoUrl(domain: string) {
 }
 
 type Category = "vendas" | "parcerias" | "ganha-mais";
-type RecommendationTab = Category | "novidades" | "noticias";
+type RecommendationTab = Category | "novidades" | "noticias" | "futuro" | "phoenix";
 
 type Offer = {
   name: string;
@@ -340,12 +342,26 @@ const OFFERS: Offer[] = [
   },
 ];
 
-const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; description: string }[] = [
+const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; description: string; to?: "/futuro" | "/sinais" }[] = [
   {
     id: "ganha-mais",
     label: "Zero",
     icon: TrendingUp,
     description: "Plataformas e ligações de convite. As condições variam por serviço e país.",
+  },
+  {
+    id: "futuro",
+    label: "Futuro",
+    icon: Rocket,
+    description: "Evalora Futuro — novidades em breve.",
+    to: "/futuro",
+  },
+  {
+    id: "phoenix",
+    label: "Phoenix",
+    icon: LineChart,
+    description: "Evalora Phoenix — análises e sinais.",
+    to: "/sinais",
   },
   {
     id: "parcerias",
@@ -668,10 +684,22 @@ function Recomendacoes() {
         </p>
       </section>
 
-      <section aria-label="Categorias de recomendações" className="mt-3 grid grid-cols-3 gap-1 sm:flex sm:justify-center sm:gap-2">
+      <section aria-label="Categorias de recomendações" className="mt-3 flex flex-wrap justify-center gap-1 sm:gap-2">
         {TABS.filter((tab) => tab.id !== "novidades" && tab.id !== "noticias").map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
+          if (tab.to) {
+            return (
+              <Link
+                key={tab.id}
+                to={tab.to}
+                className="inline-flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-border bg-card px-0.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex-none sm:flex-row sm:gap-1.5 sm:px-4 sm:text-xs"
+              >
+                <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+                {tab.label}
+              </Link>
+            );
+          }
           return (
             <button
               key={tab.id}
@@ -683,7 +711,7 @@ function Recomendacoes() {
                   setActiveTab(tab.id);
                 }
               }}
-              className={`inline-flex min-h-11 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-transparent px-0.5 text-[10px] font-semibold transition-colors sm:flex-row sm:gap-1.5 sm:px-4 sm:text-xs ${
+              className={`inline-flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-transparent px-0.5 text-[10px] font-semibold transition-colors sm:flex-none sm:flex-row sm:gap-1.5 sm:px-4 sm:text-xs ${
                 isActive
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
