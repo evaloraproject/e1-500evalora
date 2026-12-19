@@ -57,7 +57,7 @@ async function assertImageLoaded(page, alt) {
       await play.click();
       await page.waitForFunction(() => {
         const element = document.querySelector('video[aria-label="Vídeo de apresentação da E-VALORA"]');
-        return element && !element.paused && element.currentTime > 0;
+        return element && element.ended && element.duration > 0 && element.currentTime >= element.duration;
       });
       await page.screenshot({ path: `test-results/${name}-welcome.png`, fullPage: true });
 
@@ -66,6 +66,7 @@ async function assertImageLoaded(page, alt) {
       await page.getByRole("button", { name: "Recomendações", exact: true }).click();
       await page.waitForURL("**/recomendacoes");
       await page.getByRole("heading", { name: "Recomendações" }).waitFor();
+      await page.screenshot({ path: `test-results/${name}-recommendations.png`, fullPage: true });
       const music = page.getByRole("link", { name: /Ouvir música recomendada no YouTube/i });
       await music.waitFor();
       assert.equal(await music.getAttribute("href"), "https://www.youtube.com/watch?v=uM8oI4hqw8o");
