@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BoasVindasRouteImport } from './routes/boas-vindas'
+import { Route as FuturoRouteImport } from './routes/futuro'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as RecomendacoesRouteImport } from './routes/recomendacoes'
 import { Route as SinaisRouteImport } from './routes/sinais'
@@ -36,6 +37,11 @@ const AuthRoute = AuthRouteImport.update({
 const BoasVindasRoute = BoasVindasRouteImport.update({
   id: '/boas-vindas',
   path: '/boas-vindas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuturoRoute = FuturoRouteImport.update({
+  id: '/futuro',
+  path: '/futuro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RankingRoute = RankingRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/boas-vindas': typeof BoasVindasRoute
+  '/futuro': typeof FuturoRoute
   '/ranking': typeof RankingRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/sinais': typeof SinaisRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/boas-vindas': typeof BoasVindasRoute
+  '/futuro': typeof FuturoRoute
   '/ranking': typeof RankingRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/sinais': typeof SinaisRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/boas-vindas': typeof BoasVindasRoute
+  '/futuro': typeof FuturoRoute
   '/ranking': typeof RankingRoute
   '/recomendacoes': typeof RecomendacoesRoute
   '/sinais': typeof SinaisRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/boas-vindas'
+    | '/futuro'
     | '/ranking'
     | '/recomendacoes'
     | '/sinais'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/boas-vindas'
+    | '/futuro'
     | '/ranking'
     | '/recomendacoes'
     | '/sinais'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/boas-vindas'
+    | '/futuro'
     | '/ranking'
     | '/recomendacoes'
     | '/sinais'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRoute
   AuthRoute: typeof AuthRoute
   BoasVindasRoute: typeof BoasVindasRoute
+  FuturoRoute: typeof FuturoRoute
   RankingRoute: typeof RankingRoute
   RecomendacoesRoute: typeof RecomendacoesRoute
   SinaisRoute: typeof SinaisRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/boas-vindas'
       fullPath: '/boas-vindas'
       preLoaderRoute: typeof BoasVindasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/futuro': {
+      id: '/futuro'
+      path: '/futuro'
+      fullPath: '/futuro'
+      preLoaderRoute: typeof FuturoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ranking': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRoute,
   AuthRoute: AuthRoute,
   BoasVindasRoute: BoasVindasRoute,
+  FuturoRoute: FuturoRoute,
   RankingRoute: RankingRoute,
   RecomendacoesRoute: RecomendacoesRoute,
   SinaisRoute: SinaisRoute,
