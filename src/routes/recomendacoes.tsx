@@ -26,13 +26,13 @@ import { SocialLinks } from "@/components/SocialLinks";
 export const Route = createFileRoute("/recomendacoes")({
   head: () => ({
     meta: [
-      { title: "Recomendações — DESAFIO 1 → 500" },
+      { title: "Evalora Zero" },
       {
         name: "description",
         content:
           "Descobre as apps, parcerias e produtos recomendados para te ajudar a completar o desafio 1 → 500 sem gastar dinheiro do teu bolso.",
       },
-      { property: "og:title", content: "Recomendações — DESAFIO 1 → 500" },
+      { property: "og:title", content: "Evalora Zero" },
       {
         property: "og:description",
         content:
@@ -651,7 +651,7 @@ function Recomendacoes() {
         />
         <div>
           <h1 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
-            Recomendações
+            Evalora Zero
           </h1>
           <p className="mt-0.5 text-sm text-muted-foreground">
             Descobre. Compara. <span className="text-gradient-gold">Escolhe.</span>
