@@ -88,27 +88,16 @@ async function assertImageLoaded(page, alt) {
       await bybit.waitFor({ state: "visible" });
       const kraken = page.locator('a[href="https://invite.kraken.com/JDNW/5qluitj2"]');
       await kraken.waitFor({ state: "visible" });
-      assert.equal(await bybit.evaluate((element) => element.previousElementSibling), null);
-      assert.equal(await bybit.evaluate((element) => element.nextElementSibling?.getAttribute("href")), "https://invite.kraken.com/JDNW/5qluitj2");
+      // Ganha Mais ordenado por risco: Bybit/Kraken (trading) já não são os primeiros.
       assert.equal(await kraken.getAttribute("target"), "_blank");
       assert.equal(await bybit.getAttribute("target"), "_blank");
       const rel = await bybit.getAttribute("rel");
       assert.match(rel || "", /noopener/);
       assert.match(rel || "", /noreferrer/);
 
-      await page.getByRole("button", { name: "Novidades", exact: true }).click();
-      await page.getByText("Robô", { exact: true }).waitFor();
-      await page.getByText("Live", { exact: true }).waitFor();
-      assert.equal(await page.getByRole("link", { name: "Ler o blogue" }).count(), 0);
-
-      await page.getByRole("button", { name: "Notícias", exact: true }).click();
-      const blog = page.getByRole("link", { name: "Ler o blogue" });
-      await blog.waitFor({ state: "visible" });
-      await page.getByRole("heading", { name: "CryptoCanadas" }).waitFor();
-      assert.equal(await blog.getAttribute("href"), "https://crypto-moeda.blogspot.com/p/my-journey-into-cryptocurrencies.html");
-      assert.equal(await blog.getAttribute("target"), "_blank");
-      assert.match(await blog.getAttribute("rel"), /noreferrer/);
-      assert.equal(await page.getByText("Robô", { exact: true }).count(), 0);
+      // Abas Novidades/Notícias escondidas enquanto estiverem vazias.
+      assert.equal(await page.getByRole("button", { name: "Novidades", exact: true }).count(), 0);
+      assert.equal(await page.getByRole("button", { name: "Notícias", exact: true }).count(), 0);
 
       // Seed existing progress in this isolated test context only.
       await page.evaluate(
