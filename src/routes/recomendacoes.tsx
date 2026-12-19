@@ -103,6 +103,15 @@ const OFFERS: Offer[] = [
 
   // Ganha Mais
   {
+    name: "Muse",
+    domain: "muse.ai",
+    description:
+      "Experimenta o Muse, um agente de IA pessoal. Resgata o código 1PF7KD nas Definições no prazo de 48 horas após a adesão para recebermos 1 mil milhões de tokens do Muse.",
+    url: "https://muse.ai/join",
+    tag: "Convite",
+    category: "ganha-mais",
+  },
+  {
     name: "Bybit",
     domain: "bybit.eu",
     logo: "/recomendacoes-media/logos/bybit.webp",
