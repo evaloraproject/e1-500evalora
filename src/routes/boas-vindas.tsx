@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { BookPage } from "@/components/BookPage";
+import { POSTER_BOAS_VINDAS } from "@/data/poster-boas-vindas";
 import { useRef, useState } from "react";
 import { Play } from "lucide-react";
 
@@ -98,7 +99,7 @@ function BoasVindas() {
             preload="none"
             width={1080}
             height={1920}
-            poster="/media/image.jpeg"
+            poster={POSTER_BOAS_VINDAS}
             aria-label="Vídeo de apresentação da E-VALORA"
             className="block aspect-[9/16] h-auto w-full"
           >
