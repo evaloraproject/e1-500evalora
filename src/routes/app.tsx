@@ -237,8 +237,8 @@ function Index() {
       </section>
 
       <section aria-label="Jogo do Mini Boss" className="mt-4">
-        <a
-          href="/jogo/"
+        <Link
+          to="/jogar"
           className="block rounded-2xl border border-primary/40 bg-primary/10 p-4 transition-colors hover:bg-primary/15"
         >
           <p className="text-base font-bold text-foreground">🎮 Jogo do Mini Boss</p>
@@ -248,7 +248,7 @@ function Index() {
           <p className="mt-2 text-xs font-semibold text-primary underline underline-offset-4">
             Jogar agora
           </p>
-        </a>
+        </Link>
       </section>
 
       {celebration && (

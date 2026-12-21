@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Gift, LineChart, PiggyBank, Rocket, Trophy, UserRound } from "lucide-react";
+import { Gamepad2, Gift, LineChart, PiggyBank, Rocket, Trophy, UserRound } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,7 @@ const ITEMS = [
   { to: "/recomendacoes", label: "Zero", icon: Gift },
   { to: "/futuro", label: "Futuro", icon: Rocket },
   { to: "/sinais", label: "Phoenix", icon: LineChart },
+  { to: "/jogar", label: "Jogo", icon: Gamepad2 },
   { to: "/ranking", label: "Ranking", icon: Trophy },
   { to: "/auth", label: "Conta", icon: UserRound },
 ] as const;
@@ -29,7 +30,7 @@ export function BottomNav() {
       aria-label="Navegação principal"
       className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto w-[min(92vw,24rem)] rounded-full border border-border bg-card/95 shadow-lg shadow-black/50 backdrop-blur"
     >
-      <ul className="grid grid-cols-6">
+      <ul className="grid grid-cols-7">
         {ITEMS.map(({ to, label, icon: Icon }) => {
           const active = normalized === to;
           return (
