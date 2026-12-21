@@ -261,6 +261,37 @@
       .name-row input:focus{ border-color:var(--gold); }
       .week-twists{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px; }
       .free-note{ color:var(--gold-soft); font-size:.92rem; line-height:1.5; max-width:520px; margin:14px auto 0; }
+          /* ---------- Mobile portrait: HUD compacto + controlos sempre visíveis ---------- */
+      @media (max-width:760px){
+        .wrap{ padding:8px 8px 16px; }
+        .hud{
+          display:grid; grid-template-columns:1.75fr .65fr .8fr 1fr;
+          gap:6px; margin-bottom:6px;
+        }
+        .hud .spacer{ display:none; }
+        .hud .stat{ padding:5px 8px; min-height:0; border-radius:10px; min-width:0; }
+        .hud .stat.hearts{ grid-column:span 2; }
+        .hud .stat .k{
+          font-size:.52rem; letter-spacing:.05em;
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        }
+        .hud .stat .v{ font-size:.92rem; }
+        .hud .stat .v.small{
+          font-size:.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        }
+        .sound-btn{ padding:5px 8px; font-size:.78rem; border-radius:10px; min-height:0; }
+        .progress{ height:6px; margin-bottom:6px; }
+        .stage{ border-radius:14px; border-width:1px; }
+        .touch-controls{
+          margin-top:10px; position:sticky; bottom:6px; z-index:5;
+          background:rgba(7,5,3,.88); padding:6px 2px; border-radius:999px;
+        }
+        .tc-btn{ width:72px; height:72px; }
+        .tc-btn.jump{ height:72px; padding:0 34px; }
+        .keys-hint{ display:none; }
+        .twists-active{ margin-top:8px; }
+        .level-banner span{ font-size:1.05rem; padding:8px 18px; }
+      }
     </style>
   </head>
   <body>
@@ -313,8 +344,8 @@
         <div class="hud">
           <div class="stat"><span class="k">Mundo</span><span class="v small" id="hud-world">Cidade da Poupança</span></div>
           <div class="stat"><span class="k">Nível</span><span class="v" id="hud-level">1-1</span></div>
-          <div class="stat"><span class="k">Euros do nível</span><span class="v goldv" id="hud-coins">0 €</span></div>
-          <div class="stat"><span class="k">Poupança · meta 500 €</span><span class="v goldv" id="hud-total">0 €</span></div>
+          <div class="stat"><span class="k">Euros</span><span class="v goldv" id="hud-coins">0 €</span></div>
+          <div class="stat"><span class="k">Poupança · 500 €</span><span class="v goldv" id="hud-total">0 €</span></div>
           <div class="stat hearts"><span class="k">Mealheiros (vidas)</span><span class="v" id="hud-lives">●●●</span></div>
           <div class="stat hearts hidden" id="hud-boss-box"><span class="k">Sr. Gasto</span><span class="v" id="hud-boss">♥♥♥</span></div>
           <div class="stat hidden" id="hud-timer-box"><span class="k">Tempo</span><span class="v" id="hud-timer">60s</span></div>
