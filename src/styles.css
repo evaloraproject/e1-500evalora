@@ -146,10 +146,12 @@
 }
 
 @utility safe-bottom {
-  padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  /* Espaço para a navegação inferior fixa (pílula de ~3rem a 0,75rem do
+     fundo) nunca tapar o conteúdo, com margem de respiro. */
+  padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem);
 }
 
-/* Book navigation: keep the original sheet frame on the first two pages. */
+/* Moldura das páginas de entrada (capa e boas-vindas). */
 .book-perspective {
   perspective: 1200px;
 }
@@ -157,93 +159,4 @@
   position: relative;
   transform-origin: left center;
   backface-visibility: hidden;
-}
-.book-navigation-running .book-page,
-.book-navigation-running > .book-navigation-sheet:not(:has(.book-page)) {
-  animation: book-turn var(--book-turn-duration) cubic-bezier(.42, 0, .35, 1) forwards;
-}
-.book-navigation-entering .book-page,
-.book-navigation-entering > .book-navigation-sheet:not(:has(.book-page)) {
-  animation: book-unturn 620ms cubic-bezier(.2, .65, .35, 1) both;
-}
-.book-navigation-sheet:not(:has(.book-page)) {
-  transform-origin: left var(--book-hinge, 50%);
-}
-.book-page-corner {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 48px;
-  height: 48px;
-  cursor: pointer;
-  border: 0;
-  border-radius: 0 0 1rem 0;
-  background: linear-gradient(135deg, transparent 49%, var(--primary) 50%);
-}
-.book-page-corner-pinned {
-  position: fixed;
-  z-index: 20;
-  right: max(.75rem, env(safe-area-inset-right));
-  bottom: calc(max(.75rem, env(safe-area-inset-bottom)) + 4.25rem);
-}
-.book-recommendations-shortcut {
-  position: fixed;
-  z-index: 20;
-  left: max(.75rem, env(safe-area-inset-left));
-  bottom: calc(max(.75rem, env(safe-area-inset-bottom)) + 4.25rem);
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid color-mix(in oklab, var(--primary) 55%, var(--border));
-  background: var(--card);
-  color: var(--primary);
-  box-shadow: 0 4px 16px #0007;
-  cursor: pointer;
-}
-.book-recommendations-shortcut:hover {
-  border-color: var(--primary);
-}
-.book-recommendations-shortcut:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 4px;
-}
-[data-book-route]:not([data-book-route="/"]):not([data-book-route="/boas-vindas"]):has(> .book-recommendations-shortcut) .book-navigation-sheet main {
-  padding-bottom: max(9rem, calc(8.25rem + env(safe-area-inset-bottom)));
-}
-.book-page-corner:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 4px;
-}
-@keyframes book-turn {
-  from {
-    transform: perspective(1200px) rotateY(0deg);
-    opacity: 1;
-  }
-  68% {
-    opacity: .9;
-  }
-  to {
-    transform: perspective(1200px) rotateY(-32deg);
-    opacity: .3;
-  }
-}
-@keyframes book-unturn {
-  from {
-    transform: perspective(1200px) rotateY(-18deg);
-    opacity: .65;
-  }
-  to {
-    transform: perspective(1200px) rotateY(0deg);
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .book-navigation-running .book-page,
-  .book-navigation-running > .book-navigation-sheet:not(:has(.book-page)),
-  .book-navigation-entering .book-page,
-  .book-navigation-entering > .book-navigation-sheet:not(:has(.book-page)) {
-    animation: none;
-  }
 }

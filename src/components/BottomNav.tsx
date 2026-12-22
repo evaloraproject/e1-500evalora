@@ -20,7 +20,7 @@ const ITEMS = [
  */
 export function BottomNav() {
   const path = useRouterState({
-    select: (state) => (state.resolvedLocation ?? state.location).pathname,
+    select: (state) => state.location.pathname,
   });
   const normalized = path.replace(/\/+$/, "") || "/";
   if (normalized === "/" || normalized === "/boas-vindas") return null;
