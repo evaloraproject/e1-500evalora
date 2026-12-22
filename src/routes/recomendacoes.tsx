@@ -394,16 +394,16 @@ function OfferCard({ offer }: { offer: Offer }) {
   const header = (
     <div className="flex items-center gap-3">
       {logoUnavailable ? (
-        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-secondary text-muted-foreground">
-          <Link2 className="size-4" />
+        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-secondary text-muted-foreground">
+          <Link2 className="size-5" />
         </span>
       ) : (
         <img
           src={logoSrc}
           alt={`Logotipo ${offer.name}`}
-          className="size-8 shrink-0 rounded-lg bg-white/90 object-contain p-0.5"
-          width={32}
-          height={32}
+          className="size-10 shrink-0 rounded-lg bg-white/90 object-contain p-0.5"
+          width={40}
+          height={40}
           loading="lazy"
           onError={() => setLogoUnavailable(true)}
         />
@@ -445,9 +445,9 @@ function PartnerCard({ offer }: { offer: Offer }) {
           <img
             src={offer.logo}
             alt={`Logotipo ${offer.name}`}
-            width={44}
-            height={44}
-            className="size-11 shrink-0 rounded-lg bg-white/90 object-contain p-0.5"
+            width={40}
+            height={40}
+            className="size-10 shrink-0 rounded-lg bg-white/90 object-contain p-0.5"
           />
         )}
         <div className="min-w-0">
