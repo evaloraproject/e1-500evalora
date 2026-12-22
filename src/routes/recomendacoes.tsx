@@ -575,16 +575,16 @@ function BlogPanel() {
             <BookOpen aria-hidden="true" className="size-5" />
           </span>
           <div className="min-w-0">
-            <span className="text-[11px] font-medium text-muted-foreground">Blogue externo · Em inglês</span>
-            <h3 className="text-sm font-bold text-foreground">A minha jornada nas criptomoedas</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Como comecei no mundo das criptomoedas e porque acredito nelas — Bitcoin, Ethereum e mais, explicado de forma simples.</p>
+            <span className="text-[11px] font-medium text-muted-foreground">Blogue externo</span>
+            <h3 className="text-sm font-bold text-foreground">Crypto Canadas</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Percebe o mercado cripto de verdade. Lê no Crypto Canadas.</p>
             <a
-              href="https://crypto-moeda.blogspot.com/p/my-journey-into-cryptocurrencies.html"
+              href="https://crypto-moeda.blogspot.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg text-xs font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              Ler o artigo <ExternalLink aria-hidden="true" className="size-3.5" />
+              Ler o blogue <ExternalLink aria-hidden="true" className="size-3.5" />
             </a>
           </div>
         </div>
