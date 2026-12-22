@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { RECOMMENDATIONS_RESET_EVENT } from "@/components/BookNavigation";
 import {
   ArrowLeft,
-  BookOpen,
   Newspaper,
   ExternalLink,
   Gift,
@@ -570,15 +569,14 @@ function BlogPanel() {
     <section aria-labelledby="blog-tab-title" className="mx-auto mt-4 w-full max-w-xl">
       <h2 id="blog-tab-title" className="mb-2.5 text-base font-bold text-foreground">Notícias</h2>
       <article className="rounded-2xl border border-primary/25 bg-card p-4">
-        <img
-          src="/crypto-canadas-logo.svg"
-          alt="Crypto Canadas"
-          className="mb-3 h-32 w-full rounded-xl bg-white object-contain p-2"
-        />
         <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
-            <BookOpen aria-hidden="true" className="size-5" />
-          </span>
+          <img
+            src="/crypto-canadas-logo.svg"
+            alt="Crypto Canadas"
+            width={40}
+            height={40}
+            className="size-10 shrink-0 rounded-xl border border-primary/30 bg-white object-contain p-0.5"
+          />
           <div className="min-w-0">
             <span className="text-[11px] font-medium text-muted-foreground">Blogue externo</span>
             <h3 className="text-sm font-bold text-foreground">Crypto Canadas</h3>
