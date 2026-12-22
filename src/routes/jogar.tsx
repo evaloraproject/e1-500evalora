@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { Gamepad2 } from "lucide-react";
 
 export const Route = createFileRoute("/jogar")({
@@ -23,8 +24,47 @@ export const Route = createFileRoute("/jogar")({
 });
 
 function JogarPage() {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [iframeHeight, setIframeHeight] = useState<number | null>(null);
+
+  // O jogo vive na mesma origem (/jogo/), por isso dá para medir a altura
+  // real do conteúdo e ajustar o iframe a ela: fica um só scroll, o da
+  // página, em vez de scroll dentro de scroll.
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+    let observer: ResizeObserver | null = null;
+
+    const observeContent = () => {
+      observer?.disconnect();
+      observer = null;
+      const doc = iframe.contentDocument;
+      if (!doc?.body) return;
+      const measure = () => {
+        const height = Math.max(
+          doc.documentElement.scrollHeight,
+          doc.body?.scrollHeight ?? 0,
+        );
+        if (height > 0) {
+          setIframeHeight((previous) => (previous === height ? previous : height));
+        }
+      };
+      observer = new ResizeObserver(measure);
+      observer.observe(doc.documentElement);
+      observer.observe(doc.body);
+      measure();
+    };
+
+    iframe.addEventListener("load", observeContent);
+    observeContent();
+    return () => {
+      iframe.removeEventListener("load", observeContent);
+      observer?.disconnect();
+    };
+  }, []);
+
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-2 pt-3 pb-[calc(env(safe-area-inset-bottom)+5.25rem)] sm:px-5 sm:pt-6 md:max-w-2xl md:px-8">
+    <main className="mx-auto min-h-screen w-full max-w-md px-2 pt-3 sm:px-5 sm:pt-6 md:max-w-2xl md:px-8 safe-bottom">
       <header className="flex items-center gap-3">
         <span
           aria-hidden="true"
@@ -44,12 +84,15 @@ function JogarPage() {
         Apanha euros, derrota o Sr. Gasto e chega aos 500 €.
       </p>
 
-      <div className="relative mt-2 min-h-0 flex-1 sm:mt-4">
+      <div className="mt-2 sm:mt-4">
         <iframe
+          ref={iframeRef}
           src="/jogo/"
           title="Mini Boss — O Jogo"
           loading="eager"
-          className="absolute inset-0 block h-full w-full rounded-2xl border border-border bg-black"
+          scrolling="no"
+          style={{ height: iframeHeight ? `${iframeHeight}px` : "70dvh" }}
+          className="block w-full overflow-hidden rounded-2xl border border-border bg-black"
         />
       </div>
     </main>

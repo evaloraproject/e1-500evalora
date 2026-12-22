@@ -29,16 +29,16 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/app")({
   head: () => ({
     meta: [
-      { title: "E-VALORA — DESAFIO 1 → 500 — Poupança até 125.250 €" },
+      { title: "E-VALORA — DESAFIO 1 → 500 — Poupança até 125 250 €" },
       {
         name: "description",
         content:
-          "Marca os números de 1 a 500, acompanha o total acumulado, o progresso e quanto falta para os 125.250 €.",
+          "Marca os números de 1 a 500, acompanha o total acumulado, o progresso e quanto falta para os 125 250 €.",
       },
       { property: "og:title", content: "DESAFIO 1 → 500" },
       {
         property: "og:description",
-        content: "Desafio de poupança de 1 a 500. Acumula até 125.250 € e acompanha o progresso.",
+        content: "Desafio de poupança de 1 a 500. Acumula até 125 250 € e acompanha o progresso.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -210,6 +210,11 @@ function Index() {
           </span>
           <span>Faltam {formatEur(stats.remaining)}</span>
         </div>
+
+        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+          A meta de 125 250 € é a soma de todos os números de 1 a 500
+          (1 + 2 + … + 500).
+        </p>
 
         {hydrated && nextMilestone !== undefined && stats.accumulated < GOAL && (
           <p className="mt-2 rounded-xl bg-primary/10 px-3 py-2 text-center text-xs leading-relaxed text-foreground">
