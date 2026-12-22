@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Trophy } from "lucide-react";
+import { ArrowLeft, PiggyBank, RefreshCw, Trophy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -27,11 +27,64 @@ export const Route = createFileRoute("/ranking")({
   component: RankingPage,
 });
 
+function RankingUnavailable({
+  title,
+  message,
+  onRetry,
+  retrying,
+}: {
+  title: string;
+  message: string;
+  onRetry: () => void;
+  retrying: boolean;
+}) {
+  return (
+    <div className="rounded-2xl border border-dashed border-border bg-card/60 p-5 text-center">
+      <span
+        aria-hidden="true"
+        className="mx-auto grid size-12 place-items-center rounded-xl border border-primary/25 bg-primary/10 text-primary"
+      >
+        <Trophy className="size-6" />
+      </span>
+      <h2 className="mt-3 text-base font-semibold text-foreground">{title}</h2>
+      <p className="mx-auto mt-2 max-w-[42ch] text-sm leading-relaxed text-muted-foreground">
+        {message}
+      </p>
+      <p className="mx-auto mt-2 max-w-[42ch] text-sm leading-relaxed text-muted-foreground">
+        O ranking vai mostrar a alcunha, o total poupado e o progresso de quem
+        participa no Desafio 1 → 500. Enquanto isso, o teu desafio continua a
+        contar normalmente.
+      </p>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          className="min-h-11 rounded-full"
+          onClick={onRetry}
+          disabled={retrying}
+        >
+          <RefreshCw aria-hidden="true" className={cn("size-4", retrying && "animate-spin")} />
+          {retrying ? "A tentar…" : "Tentar novamente"}
+        </Button>
+        <Button asChild className="min-h-11 rounded-full">
+          <Link to="/app">
+            <PiggyBank aria-hidden="true" className="size-4" />
+            Ir para o Desafio
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function RankingPage() {
   const { user } = useAuth();
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, isFetching, error, refetch } = useQuery({
     queryKey: ["ranking"],
-    queryFn: fetchRanking,
+    queryFn: ({ signal }) => fetchRanking(signal),
+    // Sem repetições automáticas: ao fim do limite de 10 segundos mostramos
+    // o estado amigável e é a pessoa que decide tentar outra vez.
+    retry: false,
   });
 
   return (
@@ -65,13 +118,30 @@ function RankingPage() {
         </div>
       )}
 
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        Aqui vês quem está a poupar no Desafio 1 → 500, ordenado pelo total
+        acumulado. Só aparece a alcunha e o progresso — nada de dados pessoais.
+      </p>
+
       <section aria-label="Participantes do ranking" aria-busy={isLoading} className="mt-5 pb-10">
-        {isLoading && <p role="status" className="text-sm text-muted-foreground">A carregar…</p>}
-        {error && <p role="alert" className="text-sm text-destructive">Não foi possível carregar o ranking.</p>}
-        {data?.length === 0 && (
-          <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">
-            Ainda não há participantes no ranking.
-          </p>
+        {isLoading && <p role="status" className="text-sm text-muted-foreground">A carregar o ranking…</p>}
+        {error && (
+          <div role="alert">
+            <RankingUnavailable
+              title="O ranking está a ser preparado"
+              message="Ainda não conseguimos mostrar a classificação. Pode ser só um momento — tenta outra vez daqui a pouco."
+              onRetry={() => void refetch()}
+              retrying={isFetching}
+            />
+          </div>
+        )}
+        {!error && data?.length === 0 && (
+          <RankingUnavailable
+            title="Ainda não há participantes"
+            message="O ranking está a ser preparado e ainda não tem ninguém para mostrar. Sê dos primeiros a entrar."
+            onRetry={() => void refetch()}
+            retrying={isFetching}
+          />
         )}
         {data && data.length > 0 && (
           <div className="overflow-hidden rounded-2xl border border-border bg-card/60">
