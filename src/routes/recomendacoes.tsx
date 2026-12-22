@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { RECOMMENDATIONS_RESET_EVENT } from "@/components/BookNavigation";
+import { useState } from "react";
 import {
   ArrowLeft,
   Newspaper,
@@ -8,12 +7,9 @@ import {
   Gift,
   Handshake,
   Link2,
-  LineChart,
   Mail,
   MessageCircle,
   Phone,
-  Rocket,
-  ScanLine,
   Search,
   ShoppingBag,
   Sparkles,
@@ -51,7 +47,7 @@ function logoUrl(domain: string) {
 }
 
 type Category = "vendas" | "parcerias" | "ganha-mais";
-type RecommendationTab = Category | "novidades" | "noticias" | "futuro" | "phoenix";
+type RecommendationTab = Category | "novidades" | "noticias";
 
 type Offer = {
   name: string;
@@ -341,26 +337,12 @@ const OFFERS: Offer[] = [
   },
 ];
 
-const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; description: string; to?: "/futuro" | "/sinais" }[] = [
+const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; description: string }[] = [
   {
     id: "ganha-mais",
     label: "Zero",
     icon: TrendingUp,
     description: "Plataformas e ligações de convite. As condições variam por serviço e país.",
-  },
-  {
-    id: "futuro",
-    label: "Futuro",
-    icon: Rocket,
-    description: "Evalora Futuro — novidades em breve.",
-    to: "/futuro",
-  },
-  {
-    id: "phoenix",
-    label: "Phoenix",
-    icon: LineChart,
-    description: "Evalora Phoenix — análises e sinais.",
-    to: "/sinais",
   },
   {
     id: "parcerias",
@@ -516,8 +498,6 @@ function normalizeSearch(value: string) {
 }
 
 function NewsPanel() {
-  const [revealed, setRevealed] = useState(false);
-
   return (
     <section aria-labelledby="news-title" className="mx-auto mt-4 w-full max-w-xl">
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -526,33 +506,17 @@ function NewsPanel() {
           Em preparação
         </span>
       </div>
-      <button
-        type="button"
-        aria-label="Mostrar ou ocultar o logótipo da E-VALORA"
-        aria-expanded={revealed}
-        aria-controls="news-screen"
-        onClick={() => setRevealed((value) => !value)}
-        className="group grid w-full overflow-hidden rounded-2xl border border-primary/30 bg-black text-foreground transition-colors hover:border-primary/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <span id="news-screen" className="grid min-h-48 place-items-center p-4 sm:min-h-56">
-          {revealed ? (
-            <img
-              src="/brand/e-valora-logotipo-oficial.jpeg"
-              width={1254}
-              height={1254}
-              alt="Logótipo oficial da E-VALORA"
-              className="size-40 object-contain sm:size-48"
-            />
-          ) : (
-            <span className="flex flex-col items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
-                <ScanLine aria-hidden="true" className="size-5" />
-              </span>
-              <span className="text-sm font-semibold">Toca para revelar o logótipo</span>
-            </span>
-          )}
-        </span>
-      </button>
+      <div className="grid w-full overflow-hidden rounded-2xl border border-primary/30 bg-black">
+        <div className="grid min-h-48 place-items-center p-4 sm:min-h-56">
+          <img
+            src="/brand/e-valora-logotipo-oficial.jpeg"
+            width={1254}
+            height={1254}
+            alt="Logótipo oficial da E-VALORA"
+            className="size-40 object-contain sm:size-48"
+          />
+        </div>
+      </div>
       <ul aria-label="Funcionalidades em preparação" className="mt-3 flex flex-wrap justify-center gap-2">
         {["Robô", "Live"].map((item) => (
           <li key={item} className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
@@ -599,14 +563,6 @@ function BlogPanel() {
 function Recomendacoes() {
   const [activeTab, setActiveTab] = useState<RecommendationTab>("ganha-mais");
   const [search, setSearch] = useState("");
-  useEffect(() => {
-    const reset = () => {
-      setActiveTab("ganha-mais");
-      setSearch("");
-    };
-    window.addEventListener(RECOMMENDATIONS_RESET_EVENT, reset);
-    return () => window.removeEventListener(RECOMMENDATIONS_RESET_EVENT, reset);
-  }, []);
 
   const searchTerm = normalizeSearch(search.trim());
   const filteredOffers = OFFERS.filter(
@@ -691,18 +647,6 @@ function Recomendacoes() {
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
-          if (tab.to) {
-            return (
-              <Link
-                key={tab.id}
-                to={tab.to}
-                className="inline-flex min-h-11 flex-[1_1_22%] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full border border-border bg-card px-0.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex-[1_1_30%] sm:flex-row lg:flex-none sm:gap-1.5 sm:px-4 sm:text-xs"
-              >
-                <Icon aria-hidden="true" className="size-3.5 shrink-0" />
-                {tab.label}
-              </Link>
-            );
-          }
           return (
             <button
               key={tab.id}

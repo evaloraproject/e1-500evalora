@@ -12,7 +12,7 @@ export const Route = createFileRoute("/boas-vindas")({
       {
         name: "description",
         content:
-          "Bem-vindo à E-VALORA: poupa sem stress, marca valores de 1 a 500 e chega aos 125.250 €.",
+          "Bem-vindo à E-VALORA: poupa sem stress, marca valores de 1 a 500 e chega aos 125 250 €.",
       },
       { property: "og:title", content: "Bem-vindo à E-VALORA" },
       {

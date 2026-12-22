@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "DESAFIO 1 → 500" },
       {
         name: "description",
-        content: "Desafio pessoal de poupança: marca 1 a 500 e acumula 125.250 €.",
+        content: "Desafio pessoal de poupança: marca 1 a 500 e acumula 125 250 €.",
       },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "DESAFIO 1 → 500" },
       {
         property: "og:description",
-        content: "Desafio pessoal de poupança: marca 1 a 500 e acumula 125.250 €.",
+        content: "Desafio pessoal de poupança: marca 1 a 500 e acumula 125 250 €.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
