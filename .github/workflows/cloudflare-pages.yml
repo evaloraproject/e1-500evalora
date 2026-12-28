@@ -20,7 +20,7 @@ jobs:
       VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_XbkRIV6HUHZZatdkL17pJA_jUk1j20o
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - uses: oven-sh/setup-bun@v2
