@@ -335,6 +335,15 @@ const OFFERS: Offer[] = [
     tag: "Outros",
     category: "ganha-mais",
   },
+  {
+    name: "KAST",
+    domain: "kast.xyz",
+    description:
+      "Cartão Visa ligado a saldo em dólares (stablecoins), com link de convite da E-VALORA. Não é um banco: sem proteção de depósitos e gastar em euros tem taxa de câmbio. Condições e disponibilidade dependem do país.",
+    url: "https://app.kast.xyz/referral/HRYQN4YD",
+    tag: "Crypto",
+    category: "ganha-mais",
+  },
 ];
 
 const TABS: { id: RecommendationTab; label: string; icon: React.ElementType; description: string }[] = [
